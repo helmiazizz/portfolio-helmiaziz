@@ -216,18 +216,18 @@ const certificates: Certificate[] = [
             </div>
 
             <!-- Card Footer: Credential ID & Action Buttons with generous spacing -->
-            <div class="px-6 pt-7 pb-8 sm:px-8 sm:pt-8 sm:pb-10 border-t border-border/80 bg-surface flex flex-col gap-6">
+            <div class="px-7 pt-7 pb-9 sm:px-9 sm:pt-8 sm:pb-11 border-t border-border/80 bg-surface flex flex-col gap-6">
               
-              <!-- Clean Proportional Credential ID Row with Divider -->
-              <div class="flex items-center justify-between gap-4 pb-3 border-b border-border/40">
+              <!-- Clean Proportional Credential ID Row (Left-aligned, not hovering over Verifikasi) -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/40">
                 <span class="text-xs font-mono text-text-secondary uppercase tracking-wider">Credential ID</span>
-                <span class="text-xs font-mono font-medium text-text-primary bg-bg px-3 py-1.5 rounded-md border border-border tracking-wider select-all">
+                <span class="text-xs font-mono font-medium text-text-primary bg-bg px-3 py-1.5 rounded-lg border border-border tracking-wider select-all">
                   {cert.credentialId}
                 </span>
               </div>
 
-              <!-- Action Buttons: Jarak lega dan tidak mepet tepi kartu -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full pt-1">
+              <!-- Action Buttons: Jarak lega dan tidak mepet tepi kartu utama -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full pt-1">
                 <a
                   href={cert.fileUrl}
                   target="_blank"
@@ -265,5 +265,5 @@ const certificates: Certificate[] = [
     </div>
   </main>
 
-  <Footer />
+  <Footer class="mt-28 sm:mt-36 md:mt-48" />
 </Layout>
