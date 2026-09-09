@@ -10,9 +10,9 @@ interface Certificate {
   credentialId: string;
   verificationUrl: string;
   fileUrl: string;
-  type: "PDF" | "Image";
+  type: "PDF" | "Gambar";
   hours?: string;
-  previewImage?: string;
+  previewImage: string;
   skills: string[];
   description: string;
 }
@@ -21,38 +21,41 @@ const certificates: Certificate[] = [
   {
     title: "Belajar Machine Learning untuk Pemula",
     issuer: "Dicoding Indonesia",
-    date: "31 Desember 2025",
+    date: "Desember 2025",
     credentialId: "JMZVVW8NRZN9",
     verificationUrl: "https://www.dicoding.com/certificates/JMZVVW8NRZN9",
     fileUrl: "/certificates/belajar-machine-learning.pdf",
+    previewImage: "/certificates/preview-machine-learning.png",
     type: "PDF",
-    hours: "90 Jam",
+    hours: "90 Jam Pembelajaran",
     skills: ["Machine Learning", "Scikit-Learn", "Supervised Learning", "Clustering", "Feature Engineering"],
     description:
-      "Standar kompetensi industri machine learning: alur kerja ML komprehensif, klasifikasi (KNN, Decision Tree), regresi linear, K-Means clustering, feature engineering, penanganan overfitting/underfitting, dan optimasi hyperparameter tuning pada data tabular.",
+      "Standar kompetensi industri machine learning: alur kerja ML komprehensif, klasifikasi (KNN, Decision Tree), regresi linear, K-Means clustering, feature engineering, penanganan over/underfitting, dan optimasi hyperparameter tuning pada data tabular.",
   },
   {
     title: "Memulai Pemrograman dengan Python",
     issuer: "Dicoding Indonesia",
-    date: "11 November 2025",
+    date: "November 2025",
     credentialId: "NVP7JW6YVXR0",
     verificationUrl: "https://www.dicoding.com/certificates/NVP7JW6YVXR0",
     fileUrl: "/certificates/memulai-pemrograman-python.pdf",
+    previewImage: "/certificates/preview-pemrograman-python.png",
     type: "PDF",
-    hours: "60 Jam",
+    hours: "60 Jam Pembelajaran",
     skills: ["Python", "OOP", "Data Structures", "PEP8", "Unit Testing"],
     description:
-      "Fondasi pemrograman Python mengacu standar industri: manipulasi data, control flow percabangan dan perulangan, array & matriks, modularisasi fungsi/prosedur, Object-Oriented Programming (OOP), konvensi PEP8, dan otomatisasi pengujian unit testing.",
+      "Fondasi pemrograman Python berstandar industri: manipulasi data, control flow percabangan dan perulangan, array & matriks, modularisasi fungsi/prosedur, Object-Oriented Programming (OOP), konvensi PEP8, dan otomatisasi pengujian unit testing.",
   },
   {
     title: "Belajar Dasar AI (Artificial Intelligence)",
     issuer: "Dicoding Indonesia",
-    date: "07 November 2025",
+    date: "November 2025",
     credentialId: "1OP8J7LKLPQK",
     verificationUrl: "https://www.dicoding.com/certificates/1OP8J7LKLPQK",
     fileUrl: "/certificates/belajar-dasar-ai.pdf",
+    previewImage: "/certificates/preview-dasar-ai.png",
     type: "PDF",
-    hours: "10 Jam",
+    hours: "10 Jam Pembelajaran",
     skills: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Data for AI"],
     description:
       "Pemahaman konsep fundamental kecerdasan buatan (AI), pemanfaatan data untuk AI, pengantar algoritma machine learning, serta implementasi dasar deep learning beserta contoh penerapannya di industri.",
@@ -60,12 +63,12 @@ const certificates: Certificate[] = [
   {
     title: "Java Intermediate",
     issuer: "Sololearn",
-    date: "28 April 2026",
+    date: "April 2026",
     credentialId: "CC-NRVDYMYT",
     verificationUrl: "https://www.sololearn.com/certificates/CC-NRVDYMYT",
     fileUrl: "/certificates/sololearn-java-intermediate.jpg",
     previewImage: "/certificates/sololearn-java-intermediate.jpg",
-    type: "Image",
+    type: "Gambar",
     skills: ["Java", "OOP Lanjutan", "Collections", "Generics", "Exception Handling", "Threads"],
     description:
       "Sertifikasi kompetensi Java tingkat menengah yang menguji pemahaman teoritis dan praktis tentang konsep Object-Oriented Programming lanjutan, exception handling, data collections framework, dan concurrency/multithreading.",
@@ -73,12 +76,12 @@ const certificates: Certificate[] = [
   {
     title: "Introduction to Java",
     issuer: "Sololearn",
-    date: "23 April 2026",
+    date: "April 2026",
     credentialId: "CC-HYBBXXOZ",
     verificationUrl: "https://www.sololearn.com/certificates/CC-HYBBXXOZ",
     fileUrl: "/certificates/sololearn-java-introduction.jpg",
     previewImage: "/certificates/sololearn-java-introduction.jpg",
-    type: "Image",
+    type: "Gambar",
     skills: ["Java", "Syntax & Types", "Control Flow", "Methods", "Basic OOP", "Algorithms"],
     description:
       "Fondasi dasar bahasa pemrograman Java: variabel, tipe data primitif, percabangan logika, perulangan, metode/fungsi, pemecahan masalah algoritma dasar, dan pengantar pemrograman berorientasi objek.",
@@ -109,7 +112,7 @@ const certificates: Certificate[] = [
       </div>
 
       <!-- Page Header -->
-      <div class="mb-14">
+      <div class="mb-16">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-accent-soft text-accent border border-accent/25 mb-4">
           <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
           <span>CREDENTIALS & CERTIFICATIONS</span>
@@ -117,105 +120,115 @@ const certificates: Certificate[] = [
         <h1 class="text-text-primary font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4 tracking-tight">
           Sertifikat & Lisensi
         </h1>
-        <p class="text-text-secondary text-base sm:text-lg max-w-[65ch] font-body leading-relaxed">
+        <p class="text-text-secondary text-base sm:text-lg max-w-[62ch] font-body leading-relaxed">
           Kumpulan sertifikasi kompetensi resmi dan pelatihan terverifikasi yang telah saya selesaikan untuk terus memperdalam keahlian di bidang software engineering, Java, Python, dan Machine Learning.
         </p>
       </div>
 
-      <!-- Certificate Grid -->
-      <div class="grid md:grid-cols-2 gap-6 lg:gap-8 mb-16">
+      <!-- Certificate Grid: Spaced out, balanced, and visually harmonious -->
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
         {certificates.map((cert) => (
-          <article class="group rounded-xl border border-border bg-surface hover:border-accent/40 p-6 md:p-7 transition-all flex flex-col justify-between shadow-sm">
+          <article class="group rounded-2xl border border-border bg-surface hover:border-accent/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-md">
+            
             <div>
-              <!-- Header Row: Issuer, Date, Credential ID -->
-              <div class="flex items-start justify-between gap-4 mb-4">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-lg bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z" />
-                    </svg>
+              <!-- Certificate Visual Preview Banner (Standardized Landscape Aspect Ratio) -->
+              <div class="relative aspect-[16/10] overflow-hidden bg-bg/80 border-b border-border/80">
+                <img
+                  src={cert.previewImage}
+                  alt={`Sertifikat ${cert.title}`}
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface/20 to-transparent pointer-events-none"></div>
+              </div>
+
+              <!-- Card Content Container with Generous Padding -->
+              <div class="p-6 sm:p-8">
+                
+                <!-- Metadata Row: Issuer, Hours, and Date (Well Spaced & Proportional) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent-soft text-accent border border-accent/20">
+                      <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                      {cert.issuer}
+                    </span>
+
+                    {cert.hours && (
+                      <span class="px-2.5 py-1 rounded-full text-xs font-mono text-text-secondary bg-bg border border-border">
+                        {cert.hours}
+                      </span>
+                    )}
                   </div>
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <p class="text-xs font-semibold uppercase tracking-wider text-accent font-body">
-                        {cert.issuer}
-                      </p>
-                      {cert.hours && (
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-bg text-text-secondary border border-border">
-                          {cert.hours}
-                        </span>
-                      )}
-                    </div>
-                    <p class="text-xs text-text-secondary font-body mt-0.5">
-                      {cert.date}
-                    </p>
-                  </div>
+
+                  <span class="text-xs text-text-secondary font-body">
+                    {cert.date}
+                  </span>
                 </div>
 
-                <span class="text-[11px] font-mono text-text-secondary bg-bg px-2.5 py-1 rounded border border-border flex-shrink-0">
-                  ID: {cert.credentialId}
+                <!-- Certificate Title -->
+                <h2 class="text-text-primary font-display font-bold text-xl sm:text-2xl mb-3.5 group-hover:text-accent transition-colors leading-snug">
+                  {cert.title}
+                </h2>
+
+                <!-- Description -->
+                <p class="text-sm text-text-secondary font-body leading-relaxed mb-6">
+                  {cert.description}
+                </p>
+
+                <!-- Skills Tags -->
+                <div class="flex flex-wrap gap-2">
+                  {cert.skills.map((skill) => (
+                    <span class="inline-block px-3 py-1 rounded-md text-xs font-mono font-medium bg-accent-soft text-accent border border-border">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer: Credential ID & Action Buttons -->
+            <div class="px-6 pb-6 sm:px-8 sm:pb-8 pt-4 border-t border-border/80 bg-surface flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              
+              <!-- Clean Proportional Credential ID -->
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-text-secondary/70 uppercase">Credential:</span>
+                <span class="text-xs font-mono font-semibold text-text-primary bg-bg px-2.5 py-1 rounded border border-border tracking-wider">
+                  {cert.credentialId}
                 </span>
               </div>
 
-              <!-- Certificate Preview Image (if available) -->
-              {cert.previewImage && (
-                <div class="mb-4 rounded-lg overflow-hidden border border-border bg-bg/50 aspect-[4/3] max-h-48 group-hover:border-accent/30 transition-colors">
-                  <img
-                    src={cert.previewImage}
-                    alt={cert.title}
-                    class="w-full h-full object-cover object-center"
-                    loading="lazy"
-                  />
-                </div>
-              )}
+              <!-- Action Buttons -->
+              <div class="flex items-center gap-2.5 flex-shrink-0">
+                <a
+                  href={cert.fileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-accent text-white hover:bg-accent-hover transition-colors shadow-sm"
+                  title={`Buka Dokumen ${cert.type}`}
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>Buka {cert.type}</span>
+                </a>
 
-              <!-- Title -->
-              <h2 class="text-text-primary font-display font-bold text-xl mb-3 group-hover:text-accent transition-colors">
-                {cert.title}
-              </h2>
-
-              <!-- Description -->
-              <p class="text-sm text-text-secondary font-body leading-relaxed mb-5">
-                {cert.description}
-              </p>
-
-              <!-- Skills Tags -->
-              <div class="flex flex-wrap gap-2 mb-6">
-                {cert.skills.map((skill) => (
-                  <span class="inline-block px-2.5 py-1 rounded text-xs font-mono font-medium bg-accent-soft text-accent border border-border">
-                    {skill}
-                  </span>
-                ))}
+                <a
+                  href={cert.verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors"
+                  title="Verifikasi keabsahan sertifikat di situs resmi penerbit"
+                >
+                  <span>Verifikasi</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
               </div>
+
             </div>
 
-            <!-- Action Buttons: View File & Verify Online -->
-            <div class="pt-4 border-t border-border flex flex-wrap items-center gap-3">
-              <a
-                href={cert.fileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-accent text-white hover:bg-accent-hover transition-colors shadow-sm"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-                <span>Buka {cert.type === "PDF" ? "PDF" : "Gambar"}</span>
-              </a>
-
-              <a
-                href={cert.verificationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors"
-              >
-                <span>Verifikasi Resmi</span>
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </div>
           </article>
         ))}
       </div>
