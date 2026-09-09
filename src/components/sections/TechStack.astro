@@ -1,0 +1,58 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+
+const categories = [
+  {
+    name: "Languages",
+    items: ["JavaScript", "TypeScript", "PHP", "Java", "Python", "HTML", "CSS"],
+  },
+  {
+    name: "Frontend",
+    items: ["React", "Astro", "Tailwind CSS", "Bootstrap"],
+  },
+  {
+    name: "Backend",
+    items: ["Node.js", "Express", "Laravel"],
+  },
+  {
+    name: "Database",
+    items: ["MySQL", "PostgreSQL", "MongoDB"],
+  },
+  {
+    name: "Tools",
+    items: ["Git", "GitHub", "VS Code", "Figma", "Vercel"],
+  },
+];
+---
+
+<section id="skills" class="py-20 md:py-28 bg-surface">
+  <div class="mx-auto max-w-6xl px-6">
+    <SectionHeading
+      title="Tech Stack"
+      subtitle="Teknologi yang saya gunakan dalam project-project saya."
+      id="skills-heading"
+    />
+
+    <div class="grid gap-10 md:gap-12">
+      {categories.map((category) => (
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-text-secondary mb-4 font-body">
+            {category.name}
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            {category.items.map((item) => (
+              <span
+                class="inline-block px-4 py-2 rounded-md text-sm
+                       font-mono font-medium
+                       bg-accent-soft text-accent border border-border
+                       hover:border-accent transition-colors"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,154 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+
+interface Project {
+  title: string;
+  type: string;
+  context: string;
+  approach: string;
+  tech: string[];
+  links?: { label: string; url: string }[];
+  featured?: boolean;
+}
+
+const projects: Project[] = [
+  {
+    title: "Sistem Booking Berbasis Web",
+    type: "Web Application",
+    context:
+      "Dikembangkan selama magang di PT Panca Sari Jaya. Perusahaan membutuhkan sistem pemesanan yang bisa diakses online untuk menggantikan proses manual.",
+    approach:
+      "Membangun full stack web application dengan fitur booking, manajemen jadwal, dan dashboard admin. Sistem sudah berjalan dan digunakan secara aktif.",
+    tech: ["Laravel", "MySQL", "Bootstrap", "JavaScript"],
+    links: [
+      { label: "Live Demo", url: "#" },
+      { label: "Repository", url: "#" },
+    ],
+    featured: true,
+  },
+  {
+    title: "SPK Pemilihan Mentor Magang (AHP & SAW)",
+    type: "Web Application",
+    context:
+      "Proses pemilihan mentor untuk program magang internal masih dilakukan secara manual dan subjektif, sehingga perlu sistem yang lebih terstruktur.",
+    approach:
+      "Mengimplementasikan metode Analytical Hierarchy Process (AHP) dan Simple Additive Weighting (SAW) ke dalam aplikasi web untuk menghasilkan rekomendasi mentor berdasarkan kriteria yang terukur.",
+    tech: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
+  },
+  {
+    title: "Deadline Reminder App",
+    type: "Web / Mobile",
+    context:
+      "Mahasiswa sering melewatkan deadline tugas karena tidak ada pengingat yang terintegrasi dengan jadwal kuliah mereka.",
+    approach:
+      "Membuat aplikasi pengingat deadline yang membantu mahasiswa mengelola dan melacak tenggat waktu tugas secara efektif.",
+    tech: ["React", "Node.js", "MongoDB"],
+  },
+  {
+    title: "Sistem Kasir",
+    type: "Desktop Application",
+    context:
+      "Toko kecil membutuhkan solusi point-of-sale sederhana yang bisa dijalankan offline tanpa perlu koneksi internet.",
+    approach:
+      "Membangun aplikasi kasir desktop dengan fitur manajemen produk, transaksi penjualan, dan laporan penjualan harian.",
+    tech: ["Java", "MySQL"],
+  },
+  {
+    title: "Aplikasi Layanan Klinik",
+    type: "Desktop Application",
+    context:
+      "Project mata kuliah pemrograman — mensimulasikan sistem administrasi klinik untuk mengelola data pasien dan jadwal dokter.",
+    approach:
+      "Mengembangkan aplikasi desktop yang mencakup pendaftaran pasien, penjadwalan kunjungan, dan rekam medis sederhana.",
+    tech: ["Java", "MySQL"],
+  },
+  {
+    title: "Reservasi Hotel",
+    type: "Web Application",
+    context:
+      "Membutuhkan sistem reservasi kamar hotel yang memungkinkan tamu untuk melihat ketersediaan dan melakukan booking online.",
+    approach:
+      "Membangun web app dengan fitur pencarian kamar, booking real-time, dan konfirmasi reservasi otomatis.",
+    tech: ["PHP", "MySQL", "Bootstrap"],
+  },
+];
+---
+
+<section id="projects" class="py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <SectionHeading
+      title="Projects"
+      subtitle="Beberapa project yang pernah saya kerjakan."
+      id="projects-heading"
+    />
+
+    <div class="space-y-8">
+      {projects.map((project, index) => (
+        <article
+          class:list={[
+            "group relative rounded-xl border p-6 md:p-8 transition-colors",
+            project.featured
+              ? "border-accent/30 bg-accent-soft/30"
+              : "border-border bg-surface hover:border-accent/20",
+          ]}
+        >
+          {/* Featured badge */}
+          {project.featured && (
+            <span class="inline-block text-xs font-mono font-medium text-accent mb-3 tracking-wide">
+              Featured Project
+            </span>
+          )}
+
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-text-primary font-display text-xl md:text-2xl font-bold">
+                {project.title}
+              </h3>
+              <span class="text-sm text-text-secondary font-body mt-1 inline-block">
+                {project.type}
+              </span>
+            </div>
+
+            {/* Links */}
+            {project.links && project.links.length > 0 && (
+              <div class="flex gap-3 flex-shrink-0">
+                {project.links.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium
+                           border border-border text-text-secondary
+                           hover:border-accent hover:text-accent transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-5">
+            <div>
+              <p class="text-sm font-semibold text-text-primary mb-1">Konteks</p>
+              <p class="text-text-secondary text-sm leading-relaxed">{project.context}</p>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-text-primary mb-1">Pendekatan</p>
+              <p class="text-text-secondary text-sm leading-relaxed">{project.approach}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <span class="inline-block px-3 py-1 rounded text-xs font-mono font-medium
+                           bg-accent-soft text-accent border border-border">
+                {t}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

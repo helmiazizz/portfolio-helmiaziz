@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ============================================
+   DARK MODE — manual toggle via data-theme
+   ============================================ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================
+   DESIGN TOKENS (Light — default)
+   ============================================ */
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #F6F9F9;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #142226;
+  --color-text-secondary: #55686B;
+  --color-border: #DDE7E7;
+  --color-accent: #0E7C86;
+  --color-accent-hover: #0B646C;
+  --color-accent-soft: #E1F1F1;
+}
+
+/* ============================================
+   DARK THEME OVERRIDES
+   ============================================ */
+[data-theme="dark"] {
+  --color-bg: #0E1B1D;
+  --color-surface: #16292C;
+  --color-text-primary: #E7F3F3;
+  --color-text-secondary: #9FB4B6;
+  --color-border: #24393C;
+  --color-accent: #3FD0C7;
+  --color-accent-hover: #63DAD3;
+  --color-accent-soft: #1B3336;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Theme transition — only when not reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .theme-transition,
+  .theme-transition * {
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+
+/* ============================================
+   FOCUS STYLES (Accessibility)
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] ::selection {
+  background-color: var(--color-accent);
+  color: #0E1B1D;
+}
+
+/* ============================================
+   SCROLLBAR (subtle styling)
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}

@@ -1,0 +1,82 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+
+const experience = [
+  {
+    role: "Fullstack Web Developer",
+    company: "PT Panca Sari Jaya",
+    type: "Magang",
+    period: "4 Bulan", // Helmi: ganti dengan periode aktual, misal "Mei – Agustus 2025"
+    description:
+      "Membangun sistem booking berbasis web untuk kebutuhan operasional perusahaan. Bertanggung jawab atas pengembangan frontend dan backend, dari desain database sampai deployment.",
+  },
+];
+
+const education = [
+  {
+    degree: "S1 Teknik Informatika",
+    institution: "Universitas Pamulang",
+    period: "Angkatan —", // Helmi: ganti dengan tahun angkatan, misal "2021 – Sekarang"
+    description:
+      "Fokus pada pengembangan software dan web development. Aktif mengerjakan project-project praktikum yang menerapkan teori ke aplikasi nyata.",
+  },
+];
+---
+
+<section id="experience" class="py-20 md:py-28 bg-surface">
+  <div class="mx-auto max-w-6xl px-6">
+    <SectionHeading
+      title="Experience & Education"
+      id="experience-heading"
+    />
+
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16">
+      <!-- Experience -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-text-secondary mb-6 font-body">
+          Experience
+        </h3>
+        <div class="space-y-6">
+          {experience.map((exp) => (
+            <div class="relative pl-6 border-l-2 border-accent/30">
+              <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-accent"></div>
+              <div class="mb-1">
+                <h3 class="text-text-primary font-display font-bold text-lg">
+                  {exp.role}
+                </h3>
+                <p class="text-accent font-medium text-sm">
+                  {exp.company}
+                  <span class="text-text-secondary font-normal"> · {exp.type}</span>
+                </p>
+              </div>
+              <p class="text-xs text-text-secondary mb-2 font-body">{exp.period}</p>
+              <p class="text-sm text-text-secondary leading-relaxed">{exp.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-text-secondary mb-6 font-body">
+          Education
+        </h3>
+        <div class="space-y-6">
+          {education.map((edu) => (
+            <div class="relative pl-6 border-l-2 border-accent/30">
+              <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-accent"></div>
+              <div class="mb-1">
+                <h3 class="text-text-primary font-display font-bold text-lg">
+                  {edu.degree}
+                </h3>
+                <p class="text-accent font-medium text-sm">{edu.institution}</p>
+              </div>
+              <p class="text-xs text-text-secondary mb-2 font-body">{edu.period}</p>
+              <p class="text-sm text-text-secondary leading-relaxed">{edu.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

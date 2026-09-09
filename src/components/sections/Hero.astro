@@ -1,0 +1,81 @@
+---
+// Hero section — the ONE signature visual moment
+---
+
+<section class="relative overflow-hidden py-20 md:py-32 lg:py-40">
+  <!-- Subtle decorative element — geometric bracket pattern, not generic -->
+  <div class="absolute inset-0 pointer-events-none select-none opacity-[0.04] dark:opacity-[0.06]" aria-hidden="true">
+    <div class="absolute top-12 right-8 md:right-24 font-mono text-[12rem] md:text-[18rem] leading-none text-accent font-bold">
+      {`{`}
+    </div>
+    <div class="absolute bottom-8 left-8 md:left-24 font-mono text-[12rem] md:text-[18rem] leading-none text-accent font-bold">
+      {`}`}
+    </div>
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-6">
+    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+      <!-- Text Content -->
+      <div class="flex-1 text-center md:text-left hero-content">
+        <p class="text-accent font-body font-medium text-lg mb-4">
+          Hi, saya
+        </p>
+        <h1 class="text-text-primary mb-4">
+          Helmi Aziz
+        </h1>
+        <p class="font-body text-xl md:text-2xl text-text-secondary mb-8 max-w-[50ch]">
+          Full Stack Web Developer
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a
+            href="#projects"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-lg
+                   bg-accent text-white font-medium
+                   hover:bg-accent-hover transition-colors"
+          >
+            Lihat Project Saya
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-lg
+                   border border-border text-text-primary font-medium
+                   hover:border-accent hover:text-accent transition-colors"
+          >
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="flex-shrink-0">
+        <div class="w-56 h-56 md:w-72 md:h-72 rounded-2xl overflow-hidden
+                    border-2 border-border bg-surface shadow-lg">
+          <!-- Placeholder — ganti dengan foto asli Helmi -->
+          <div class="w-full h-full flex items-center justify-center bg-accent-soft">
+            <span class="font-display text-5xl md:text-6xl font-bold text-accent">HA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Signature animation — only on hero, only on load */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-content {
+      animation: heroReveal 0.6s ease-out both;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+</style>
