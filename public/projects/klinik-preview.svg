@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <rect width="600" height="360" fill="#042f2e"/>
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="600" height="42" fill="#115e59"/>
+  <circle cx="24" cy="21" r="10" fill="#2dd4bf"/>
+  <text x="20" y="25" fill="#134e4a" font-family="sans-serif" font-size="12" font-weight="bold">+</text>
+  <text x="44" y="26" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Sistem Administrasi &amp; Layanan Medis Klinik</text>
+  <text x="440" y="26" fill="#99f6e4" font-family="monospace" font-size="11">SECURITY: jBCrypt</text>
+  <!-- Stat Cards -->
+  <rect x="20" y="60" width="170" height="65" rx="8" fill="#134e4a" stroke="#14b8a6" stroke-width="1"/>
+  <text x="35" y="82" fill="#ccfbf1" font-family="sans-serif" font-size="10">Antrean Hari Ini</text>
+  <text x="35" y="110" fill="#2dd4bf" font-family="sans-serif" font-size="22" font-weight="bold">42 Pasien</text>
+  <rect x="205" y="60" width="180" height="65" rx="8" fill="#134e4a" stroke="#0d9488" stroke-width="1"/>
+  <text x="220" y="82" fill="#ccfbf1" font-family="sans-serif" font-size="10">Dokter Bertugas</text>
+  <text x="220" y="110" fill="#5eead4" font-family="sans-serif" font-size="22" font-weight="bold">6 Spesialis</text>
+  <rect x="400" y="60" width="180" height="65" rx="8" fill="#134e4a" stroke="#0d9488" stroke-width="1"/>
+  <text x="415" y="82" fill="#ccfbf1" font-family="sans-serif" font-size="10">Selesai Diperiksa</text>
+  <text x="415" y="110" fill="#a7f3d0" font-family="sans-serif" font-size="22" font-weight="bold">28 Pasien</text>
+  <!-- Queue Table -->
+  <rect x="20" y="140" width="560" height="195" rx="8" fill="#134e4a" stroke="#0f766e" stroke-width="1"/>
+  <text x="35" y="165" fill="#f0fdfa" font-family="sans-serif" font-size="12" font-weight="bold">Live Queue Antrean &amp; Rekam Medis Pasien</text>
+  <rect x="35" y="180" width="530" height="24" rx="4" fill="#0f766e"/>
+  <text x="45" y="196" fill="#ccfbf1" font-family="sans-serif" font-size="10" font-weight="bold">No. Antre</text>
+  <text x="130" y="196" fill="#ccfbf1" font-family="sans-serif" font-size="10" font-weight="bold">Nama Pasien</text>
+  <text x="280" y="196" fill="#ccfbf1" font-family="sans-serif" font-size="10" font-weight="bold">Poli Tujuan</text>
+  <text x="400" y="196" fill="#ccfbf1" font-family="sans-serif" font-size="10" font-weight="bold">Dokter</text>
+  <text x="495" y="196" fill="#ccfbf1" font-family="sans-serif" font-size="10" font-weight="bold">Status</text>
+  <!-- Item 1 -->
+  <text x="55" y="225" fill="#2dd4bf" font-family="monospace" font-size="11" font-weight="bold">A-029</text>
+  <text x="130" y="225" fill="#f0fdfa" font-family="sans-serif" font-size="11">Rian Hidayat</text>
+  <text x="280" y="225" fill="#ccfbf1" font-family="sans-serif" font-size="11">Poli Umum</text>
+  <text x="400" y="225" fill="#ccfbf1" font-family="sans-serif" font-size="11">dr. Sarah Wijaya</text>
+  <rect x="495" y="212" width="60" height="18" rx="4" fill="#065f46"/>
+  <text x="503" y="225" fill="#34d399" font-family="sans-serif" font-size="9" font-weight="bold">Dipanggil</text>
+  <!-- Item 2 -->
+  <text x="55" y="255" fill="#f0fdfa" font-family="monospace" font-size="11">A-030</text>
+  <text x="130" y="255" fill="#f0fdfa" font-family="sans-serif" font-size="11">Siti Nurhaliza</text>
+  <text x="280" y="255" fill="#ccfbf1" font-family="sans-serif" font-size="11">Poli Gigi</text>
+  <text x="400" y="255" fill="#ccfbf1" font-family="sans-serif" font-size="11">drg. Anton Sp.KG</text>
+  <rect x="495" y="242" width="60" height="18" rx="4" fill="#854d0e"/>
+  <text x="505" y="255" fill="#fde047" font-family="sans-serif" font-size="9" font-weight="bold">Menunggu</text>
+  <!-- Item 3 -->
+  <text x="55" y="285" fill="#f0fdfa" font-family="monospace" font-size="11">A-031</text>
+  <text x="130" y="285" fill="#f0fdfa" font-family="sans-serif" font-size="11">Bambang Irawan</text>
+  <text x="280" y="285" fill="#ccfbf1" font-family="sans-serif" font-size="11">Poli Anak</text>
+  <text x="400" y="285" fill="#ccfbf1" font-family="sans-serif" font-size="11">dr. Hendra Sp.A</text>
+  <rect x="495" y="272" width="60" height="18" rx="4" fill="#854d0e"/>
+  <text x="505" y="285" fill="#fde047" font-family="sans-serif" font-size="9" font-weight="bold">Menunggu</text>
+</svg>
