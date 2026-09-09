@@ -156,7 +156,7 @@ const certificates: Certificate[] = [
       <!-- Certificate Grid: Spaced out, balanced, and visually harmonious -->
       <div class="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
         {certificates.map((cert) => (
-          <article class="group rounded-2xl border border-border bg-surface hover:border-accent/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-md">
+          <article class="group rounded-2xl border border-border bg-surface hover:border-accent/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1">
             
             <div>
               <!-- Compact Certificate Preview Thumbnail (Full view without crop) -->
@@ -218,12 +218,20 @@ const certificates: Certificate[] = [
             <!-- Card Footer: Credential ID & Action Buttons with generous spacing -->
             <div class="px-7 pt-7 pb-9 sm:px-9 sm:pt-8 sm:pb-11 border-t border-border/80 bg-surface flex flex-col gap-6">
               
-              <!-- Clean Proportional Credential ID Row (Left-aligned, not hovering over Verifikasi) -->
+              <!-- Clean Proportional Credential ID Row with Interactive Copy -->
               <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/40">
                 <span class="text-xs font-mono text-text-secondary uppercase tracking-wider">Credential ID</span>
-                <span class="text-xs font-mono font-medium text-text-primary bg-bg px-3 py-1.5 rounded-lg border border-border tracking-wider select-all">
-                  {cert.credentialId}
-                </span>
+                <button
+                  type="button"
+                  class="copy-id-btn group/copy inline-flex items-center gap-1.5 text-xs font-mono font-medium text-text-primary bg-bg hover:bg-accent-soft hover:border-accent/40 px-3 py-1.5 rounded-lg border border-border tracking-wider transition-all duration-200 cursor-pointer shadow-2xs"
+                  data-id={cert.credentialId}
+                  title="Klik untuk menyalin Credential ID"
+                >
+                  <span class="id-text">{cert.credentialId}</span>
+                  <svg class="copy-icon w-3.5 h-3.5 text-text-secondary/60 group-hover/copy:text-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                </button>
               </div>
 
               <!-- Action Buttons: Jarak lega dan tidak mepet tepi kartu utama -->
@@ -266,4 +274,26 @@ const certificates: Certificate[] = [
   </main>
 
   <Footer class="mt-28 sm:mt-36 md:mt-48" />
+
+  <script>
+    document.querySelectorAll('.copy-id-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (!id) return;
+        try {
+          await navigator.clipboard.writeText(id);
+          const textSpan = btn.querySelector('.id-text');
+          const origText = textSpan ? textSpan.textContent : id;
+          if (textSpan) textSpan.textContent = 'Tersalin! ✓';
+          btn.classList.add('text-emerald-500', 'border-emerald-500/40', 'bg-emerald-500/10');
+          setTimeout(() => {
+            if (textSpan) textSpan.textContent = origText;
+            btn.classList.remove('text-emerald-500', 'border-emerald-500/40', 'bg-emerald-500/10');
+          }, 1800);
+        } catch (err) {
+          console.error('Failed to copy', err);
+        }
+      });
+    });
+  </script>
 </Layout>
