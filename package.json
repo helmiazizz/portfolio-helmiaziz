@@ -12,6 +12,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.2",
+    "simple-icons": "^16.30.0",
     "tailwindcss": "^4.3.3"
   }
 }
