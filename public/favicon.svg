@@ -1,4 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <rect width="48" height="48" rx="10" fill="#0E7C86"/>
-  <text x="24" y="32" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="white">HA</text>
+  <!-- Subtle gradient squircle background for depth -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16292C" />
+      <stop offset="100%" stop-color="#0E1B1D" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#63DAD3" />
+      <stop offset="100%" stop-color="#3FD0C7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background container -->
+  <rect width="48" height="48" rx="12" fill="url(#bgGrad)" />
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" stroke="#24393C" stroke-width="1.5" />
+
+  <!-- Clean, bold geometric 'h' -->
+  <path
+    d="M12 11C12 9.89543 12.8954 9 14 9C15.1046 9 16 9.89543 16 11V21.5C17.3 19.3 19.7 18.2 22.8 18.2C27 18.2 29.5 21 29.5 25.5V36C29.5 37.1046 28.6046 38 27.5 38C26.3954 38 25.5 37.1046 25.5 36V26.2C25.5 23.4 24 21.8 21.6 21.8C18.8 21.8 16 23.8 16 27.2V36C16 37.1046 15.1046 38 14 38C12.8954 38 12 37.1046 12 36V11Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Distinctive glowing teal dot '.' -->
+  <circle cx="34.5" cy="35" r="3.2" fill="url(#accentGrad)" />
 </svg>
