@@ -95,7 +95,7 @@ const certificates: Certificate[] = [
 >
   <Navbar />
 
-  <main class="py-12 md:py-20">
+  <main class="pt-12 pb-28 md:pt-20 md:pb-40">
     <div class="mx-auto max-w-6xl px-6">
       
       <!-- Top Navigation & Back Link -->
@@ -187,24 +187,24 @@ const certificates: Certificate[] = [
               </div>
             </div>
 
-            <!-- Card Footer: Credential ID & Equal-Sized Action Buttons -->
-            <div class="px-6 pb-7 sm:px-8 sm:pb-8 pt-6 sm:pt-7 border-t border-border/80 bg-surface flex flex-col gap-5">
+            <!-- Card Footer: Credential ID & Action Buttons with generous spacing -->
+            <div class="px-6 pt-7 pb-8 sm:px-8 sm:pt-8 sm:pb-10 border-t border-border/80 bg-surface flex flex-col gap-6">
               
-              <!-- Clean Proportional Credential ID Row -->
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-mono text-text-secondary/70 uppercase tracking-wider">Credential ID:</span>
-                <span class="text-xs font-mono font-semibold text-text-primary bg-bg px-2.5 py-1 rounded border border-border tracking-wider">
+              <!-- Clean Proportional Credential ID Row with Divider -->
+              <div class="flex items-center justify-between gap-4 pb-3 border-b border-border/40">
+                <span class="text-xs font-mono text-text-secondary uppercase tracking-wider">Credential ID</span>
+                <span class="text-xs font-mono font-medium text-text-primary bg-bg px-3 py-1.5 rounded-md border border-border tracking-wider select-all">
                   {cert.credentialId}
                 </span>
               </div>
 
-              <!-- Action Buttons: Responsif dan setara -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+              <!-- Action Buttons: Jarak lega dan tidak mepet tepi kartu -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full pt-1">
                 <a
                   href={cert.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors text-center"
+                  class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors text-center shadow-xs"
                   title="Lihat Dokumen Sertifikat"
                 >
                   <svg width="16" height="16" class="w-4 h-4 flex-shrink-0" style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -218,7 +218,7 @@ const certificates: Certificate[] = [
                   href={cert.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors text-center"
+                  class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors text-center shadow-xs"
                   title="Verifikasi keabsahan sertifikat di situs resmi penerbit"
                 >
                   <svg width="16" height="16" class="w-4 h-4 flex-shrink-0" style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
