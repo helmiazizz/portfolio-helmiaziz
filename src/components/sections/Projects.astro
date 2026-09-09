@@ -25,9 +25,6 @@ interface Project {
   approach: string;
   tech: string[];
   links?: { label: string; url: string }[];
-  preview: string;
-  previewType: "browser" | "desktop";
-  windowUrl: string;
 }
 
 const techIconMap: Record<string, { path?: string; color: string; custom?: string }> = {
@@ -74,9 +71,6 @@ const projects: Project[] = [
     links: [
       { label: "Kunjungi Web", url: "https://pancasarijaya.com/" },
     ],
-    preview: "/projects/pancasarijaya-preview.png",
-    previewType: "browser",
-    windowUrl: "pancasarijaya.com",
   },
   {
     title: "SPK Pemilihan Mentor Magang (AHP & SAW)",
@@ -89,9 +83,6 @@ const projects: Project[] = [
     links: [
       { label: "Repository", url: "https://github.com/helmiazizz/spkAHP-SAW" },
     ],
-    preview: "/projects/spk-preview.svg",
-    previewType: "browser",
-    windowUrl: "spk-mentor.local",
   },
   {
     title: "Sistem Kasir",
@@ -104,9 +95,6 @@ const projects: Project[] = [
     links: [
       { label: "Repository", url: "https://github.com/helmiazizz/toko-berkah-jaya" },
     ],
-    preview: "/projects/kasir-preview.svg",
-    previewType: "desktop",
-    windowUrl: "TokoBerkahJaya.jar",
   },
   {
     title: "Aplikasi Layanan Klinik",
@@ -119,9 +107,6 @@ const projects: Project[] = [
     links: [
       { label: "Repository", url: "https://github.com/helmiazizz/aplikasi-klinik" },
     ],
-    preview: "/projects/klinik-preview.svg",
-    previewType: "desktop",
-    windowUrl: "KlinikMedika.jar",
   },
   {
     title: "Reservasi Hotel",
@@ -134,9 +119,6 @@ const projects: Project[] = [
     links: [
       { label: "Repository", url: "https://github.com/helmiazizz/aplikasi-reservasi-hotel" },
     ],
-    preview: "/projects/hotel-preview.svg",
-    previewType: "browser",
-    windowUrl: "grandhorizon-hotel.com",
   },
 ];
 ---
@@ -145,153 +127,107 @@ const projects: Project[] = [
   <div class="mx-auto max-w-6xl px-6">
     <SectionHeading
       title="Projects"
-      subtitle="Beberapa sistem perangkat lunak nyata dan aplikasi yang telah saya kembangkan."
+      subtitle="Beberapa project yang pernah saya kerjakan."
       id="projects-heading"
     />
 
-    <div class="space-y-10">
+    <div class="space-y-8">
       {projects.map((project) => (
         <article
-          class="group relative rounded-2xl border border-border bg-surface hover:border-accent/40 p-6 md:p-8 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5"
+          class="group relative rounded-2xl border border-border bg-surface hover:border-accent/40 p-6 md:p-8 transition-all duration-300 shadow-xs hover:shadow-md"
         >
-          <div class="grid lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-            
-            <!-- Visual Mockup Window Frame (5 cols on lg) -->
-            <div class="lg:col-span-5 w-full">
-              <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-border/80 bg-bg shadow-sm group-hover:shadow-md transition-all duration-300">
-                <!-- Window Header Bar with Traffic Lights -->
-                <div class="h-7 sm:h-8 bg-surface border-b border-border/70 px-3 flex items-center justify-between gap-2 select-none">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]/80"></span>
-                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]/80"></span>
-                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]/80"></span>
-                  </div>
-                  <!-- Window URL / App Identifier -->
-                  <div class="flex items-center gap-1.5 bg-bg/80 px-2 py-0.5 rounded text-[10px] font-mono text-text-secondary border border-border/50 max-w-[190px] truncate">
-                    {project.previewType === "browser" ? (
-                      <svg class="w-2.5 h-2.5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
-                      </svg>
-                    ) : (
-                      <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                    )}
-                    <span class="truncate">{project.windowUrl}</span>
-                  </div>
-                  <div class="w-6"></div>
-                </div>
 
-                <!-- Preview Canvas -->
-                <div class="relative w-full h-[calc(100%-1.75rem)] sm:h-[calc(100%-2rem)] overflow-hidden bg-bg/60">
-                  <img
-                    src={project.preview}
-                    alt={`Preview ${project.title}`}
-                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-text-primary font-display text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">
+                {project.title}
+              </h3>
+              <span class="text-sm text-text-secondary font-body mt-1 inline-block">
+                {project.type}
+              </span>
             </div>
 
-            <!-- Project Details (7 cols on lg) -->
-            <div class="lg:col-span-7 flex flex-col justify-between">
-              
-              <!-- Header Row: Title & Action Button -->
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
-                <div>
-                  <h3 class="text-text-primary font-display text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">
-                    {project.title}
-                  </h3>
-                  <span class="text-xs font-mono font-medium text-accent bg-accent-soft px-2.5 py-0.5 rounded-md border border-accent/20 mt-1.5 inline-block">
-                    {project.type}
-                  </span>
-                </div>
-
-                {/* Links */}
-                {project.links && project.links.length > 0 && (
-                  <div class="flex gap-2.5 flex-shrink-0 pt-1 sm:pt-0">
-                    {project.links.map((link) => (
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium
-                               border border-border text-text-primary bg-bg
-                               hover:border-accent hover:text-accent transition-all duration-200 shadow-2xs"
-                      >
-                        <span>{link.label}</span>
-                        <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </a>
-                    ))}
-                  </div>
-                )}
+            {/* Links */}
+            {project.links && project.links.length > 0 && (
+              <div class="flex gap-3 flex-shrink-0">
+                {project.links.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium
+                           border border-border text-text-primary bg-bg
+                           hover:border-accent hover:text-accent transition-all duration-200 shadow-2xs"
+                  >
+                    <span>{link.label}</span>
+                    <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                ))}
               </div>
+            )}
+          </div>
 
-              <!-- Context & Approach -->
-              <div class="grid sm:grid-cols-2 gap-4 mb-5 text-sm">
-                <div>
-                  <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">Konteks</p>
-                  <p class="text-text-secondary text-xs sm:text-sm leading-relaxed font-body">{project.context}</p>
-                </div>
-                <div>
-                  <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">Pendekatan</p>
-                  <p class="text-text-secondary text-xs sm:text-sm leading-relaxed font-body">{project.approach}</p>
-                </div>
-              </div>
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">Konteks</p>
+              <p class="text-text-secondary text-sm leading-relaxed font-body">{project.context}</p>
+            </div>
+            <div>
+              <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">Pendekatan</p>
+              <p class="text-text-secondary text-sm leading-relaxed font-body">{project.approach}</p>
+            </div>
+          </div>
 
-              <!-- Project Tech Stack with Authentic Brand Logos -->
-              <div class="flex flex-wrap gap-2 pt-3 border-t border-border/60">
-                {project.tech.map((t) => {
-                  const iconData = techIconMap[t];
-                  return (
-                    <span
-                      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium
-                             bg-bg text-text-primary border border-border/80 hover:border-accent/40
-                             transition-colors duration-200 select-none shadow-2xs"
+          <!-- Project Tech Stack with Authentic Brand Logos -->
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+            {project.tech.map((t) => {
+              const iconData = techIconMap[t];
+              return (
+                <span
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-xs font-mono font-medium
+                         bg-bg text-text-primary border border-border/80 hover:border-accent/40
+                         transition-colors duration-200 select-none shadow-2xs"
+                >
+                  {/* Brand Icon */}
+                  {iconData?.path ? (
+                    <svg
+                      role="img"
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      class="w-3.5 h-3.5 flex-shrink-0"
+                      style={`color: ${iconData.color}; fill: currentColor;`}
                     >
-                      {/* Brand Icon */}
-                      {iconData?.path ? (
-                        <svg
-                          role="img"
-                          viewBox="0 0 24 24"
-                          width="14"
-                          height="14"
-                          class="w-3.5 h-3.5 flex-shrink-0"
-                          style={`color: ${iconData.color}; fill: currentColor;`}
-                        >
-                          <path d={iconData.path} />
-                        </svg>
-                      ) : iconData?.custom === "api" ? (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#3FD0C7]">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                      ) : iconData?.custom === "database" ? (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#F58220]">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-                        </svg>
-                      ) : iconData?.custom === "window" ? (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#EA2D2E]">
-                          <rect x="3" y="4" width="18" height="16" rx="2" />
-                          <line x1="3" y1="9" x2="21" y2="9" />
-                          <line x1="8" y1="6.5" x2="8" y2="6.5" />
-                        </svg>
-                      ) : iconData?.custom === "lock" ? (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#10B981]">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                      ) : (
-                        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                      )}
-                      <span>{t}</span>
-                    </span>
-                  );
-                })}
-              </div>
-
-            </div>
-
+                      <path d={iconData.path} />
+                    </svg>
+                  ) : iconData?.custom === "api" ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#3FD0C7]">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  ) : iconData?.custom === "database" ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#F58220]">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                    </svg>
+                  ) : iconData?.custom === "window" ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#EA2D2E]">
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <line x1="3" y1="9" x2="21" y2="9" />
+                      <line x1="8" y1="6.5" x2="8" y2="6.5" />
+                    </svg>
+                  ) : iconData?.custom === "lock" ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#10B981]">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  ) : (
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  )}
+                  <span>{t}</span>
+                </span>
+              );
+            })}
           </div>
         </article>
       ))}
