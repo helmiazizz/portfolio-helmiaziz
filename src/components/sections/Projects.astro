@@ -16,6 +16,11 @@ import {
   siSpringboot,
   siHibernate,
   siThymeleaf,
+  siPython,
+  siScikitlearn,
+  siPandas,
+  siNumpy,
+  siJupyter,
 } from "simple-icons";
 
 interface Project {
@@ -49,6 +54,13 @@ const techIconMap: Record<string, { path?: string; color: string; custom?: strin
   "Spring Boot": { path: siSpringboot.path, color: "#6DB33F" },
   "JPA": { path: siHibernate.path, color: "#59666C" },
   "Thymeleaf": { path: siThymeleaf.path, color: "#005F0F" },
+  "Python": { path: siPython.path, color: "#3776AB" },
+  "Scikit-Learn": { path: siScikitlearn.path, color: "#F7931E" },
+  "Pandas": { path: siPandas.path, color: "#E70488" },
+  "NumPy": { path: siNumpy.path, color: "#4DABCF" },
+  "Jupyter Notebook": { path: siJupyter.path, color: "#F37626" },
+  "K-Means Clustering": { color: "#A855F7", custom: "cluster" },
+  "Random Forest": { color: "#10B981", custom: "tree" },
 };
 
 const projects: Project[] = [
@@ -118,6 +130,23 @@ const projects: Project[] = [
     tech: ["Spring Boot", "JPA", "MySQL", "Thymeleaf", "Bootstrap 5"],
     links: [
       { label: "Repository", url: "https://github.com/helmiazizz/aplikasi-reservasi-hotel" },
+    ],
+  },
+  {
+    title: "Deteksi Anomali & Fraud Transaksi Keuangan",
+    type: "Data Science & Machine Learning",
+    context:
+      "Menganalisis 2.500+ entri data transaksi nasabah untuk mengidentifikasi pola anomali, segmentasi perilaku transaksi, dan mendeteksi potensi penipuan (fraud detection).",
+    approach:
+      "Menerapkan end-to-end ML workflow: EDA, Principal Component Analysis (PCA) untuk reduksi dimensi, K-Means clustering, serta evaluasi klasifikasi Decision Tree dan Random Forest dengan hyperparameter tuning.",
+    tech: [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "NumPy",
+      "Jupyter Notebook",
+      "K-Means Clustering",
+      "Random Forest",
     ],
   },
 ];
@@ -220,6 +249,16 @@ const projects: Project[] = [
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#10B981]">
                       <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  ) : iconData?.custom === "cluster" ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#A855F7]">
+                      <circle cx="7" cy="8" r="3" />
+                      <circle cx="16" cy="16" r="3" />
+                      <circle cx="17" cy="7" r="2" />
+                    </svg>
+                  ) : iconData?.custom === "tree" ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#10B981]">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L6 8h4v6H8l4 6 4-6h-2V8h4L12 2z" />
                     </svg>
                   ) : (
                     <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
