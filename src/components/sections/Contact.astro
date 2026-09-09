@@ -1,13 +1,13 @@
 ---
 import SectionHeading from "../SectionHeading.astro";
-import { siGmail, siGithub, siInstagram } from "simple-icons";
+import { siGithub, siInstagram } from "simple-icons";
 
 interface ContactItem {
   label: string;
   value: string;
   url: string;
-  path: string;
-  color: string;
+  type: "gmail" | "github" | "linkedin" | "instagram";
+  path?: string;
   bgTint: string;
 }
 
@@ -16,32 +16,31 @@ const contacts: ContactItem[] = [
     label: "Email",
     value: "helmiazis280@gmail.com",
     url: "https://mail.google.com/mail/?view=cm&fs=1&to=helmiazis280@gmail.com",
-    path: siGmail.path,
-    color: "#EA4335",
-    bgTint: "bg-[#EA4335]/10 text-[#EA4335] group-hover:bg-[#EA4335] group-hover:text-white",
+    type: "gmail",
+    bgTint: "bg-white dark:bg-bg border border-border/80 shadow-xs group-hover:border-[#EA4335]/50 group-hover:shadow-sm",
   },
   {
     label: "GitHub",
     value: "helmiazizz",
     url: "https://github.com/helmiazizz",
+    type: "github",
     path: siGithub.path,
-    color: "#24292F",
     bgTint: "bg-slate-500/10 text-text-primary group-hover:bg-[#24292F] dark:group-hover:bg-white dark:group-hover:text-black group-hover:text-white",
   },
   {
     label: "LinkedIn",
     value: "helmi-aziz",
     url: "https://www.linkedin.com/in/helmi-aziz/",
+    type: "linkedin",
     path: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.66 1.66 0 0 0-1.66 1.66c0 .92.74 1.66 1.66 1.66.92 0 1.66-.74 1.66-1.66 0-.92-.74-1.66-1.66-1.66Z",
-    color: "#0A66C2",
     bgTint: "bg-[#0A66C2]/10 text-[#0A66C2] group-hover:bg-[#0A66C2] group-hover:text-white",
   },
   {
     label: "Instagram",
     value: "@helmiazizz",
     url: "https://www.instagram.com/helmiazizz/",
+    type: "instagram",
     path: siInstagram.path,
-    color: "#E4405F",
     bgTint: "bg-[#E4405F]/10 text-[#E4405F] group-hover:bg-gradient-to-tr group-hover:from-[#F58529] group-hover:via-[#DD2A7B] group-hover:to-[#8134AF] group-hover:text-white",
   },
 ];
@@ -74,16 +73,32 @@ const contacts: ContactItem[] = [
                 contact.bgTint,
               ]}
             >
-              <svg
-                role="img"
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                class="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
-                fill="currentColor"
-              >
-                <path d={contact.path} />
-              </svg>
+              {contact.type === "gmail" ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 512 512"
+                  width="22"
+                  height="22"
+                  class="w-5.5 h-5.5 transition-transform duration-300 group-hover:scale-110"
+                >
+                  <path d="M34.9 448h81.5V250.2L0 163v250.2C0 432.5 15.7 448 34.9 448" fill="#4285F4" />
+                  <path d="M395.6 448h81.5c19.3 0 34.9-15.7 34.9-34.9V163l-116.4 87.3" fill="#34A853" />
+                  <path d="M395.6 99v151.3L512 163v-46.5c0-43.2-49.3-67.8-83.8-41.9" fill="#FBBC04" />
+                  <path d="M116.4 250.2V99L256 203.7 395.6 99v151.3L256 355" fill="#EA4335" />
+                  <path d="M0 116.4V163l116.4 87.3V99L83.8 74.5C49.2 48.6 0 73.2 0 116.4" fill="#C5221F" />
+                </svg>
+              ) : (
+                <svg
+                  role="img"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  class="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
+                  fill="currentColor"
+                >
+                  <path d={contact.path} />
+                </svg>
+              )}
             </div>
 
             <!-- Labels -->
