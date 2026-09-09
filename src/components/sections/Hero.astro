@@ -1,72 +1,115 @@
 ---
 import { Image } from "astro:assets";
-import helmiPhoto from "../../assets/helmi.jpg";
+import helmiPhoto from "../../assets/helmi-cutout.png";
 
-// Hero section — the ONE signature visual moment
+// Hero section — inspired by modern editorial layout with cutout portrait & subtle flowing vector line art
 ---
 
-<section class="relative overflow-hidden py-20 md:py-32 lg:py-40">
-  <!-- Subtle decorative element — geometric bracket pattern, not generic -->
-  <div class="absolute inset-0 pointer-events-none select-none opacity-[0.04] dark:opacity-[0.06]" aria-hidden="true">
-    <div class="absolute top-12 right-8 md:right-24 font-mono text-[12rem] md:text-[18rem] leading-none text-accent font-bold">
-      {`{`}
-    </div>
-    <div class="absolute bottom-8 left-8 md:left-24 font-mono text-[12rem] md:text-[18rem] leading-none text-accent font-bold">
-      {`}`}
-    </div>
+<section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-28 lg:pt-24 lg:pb-36 border-b border-border/50">
+  <!-- Subtle decorative circular rings (like in the reference) -->
+  <div class="absolute top-8 left-6 md:left-16 w-16 h-16 md:w-20 md:h-20 rounded-full border border-accent/30 pointer-events-none opacity-60" aria-hidden="true"></div>
+  <div class="absolute top-16 left-12 md:left-28 w-8 h-8 rounded-full border border-accent/20 pointer-events-none opacity-40" aria-hidden="true"></div>
+
+  <!-- Background flowing wave lines (smooth contour art at bottom of hero) -->
+  <div class="absolute bottom-0 left-0 right-0 pointer-events-none opacity-30 dark:opacity-15 overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-32 md:h-48 text-accent" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none">
+      <path d="M0,100 C360,180 540,40 900,130 C1200,200 1340,90 1440,140" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      <path d="M0,120 C360,200 540,60 900,150 C1200,220 1340,110 1440,160" stroke="currentColor" stroke-width="1.5" />
+      <path d="M0,140 C360,220 540,80 900,170 C1200,240 1340,130 1440,180" stroke="currentColor" stroke-width="1" opacity="0.7" />
+      <path d="M0,160 C360,240 540,100 900,190 C1200,260 1340,150 1440,200" stroke="currentColor" stroke-width="1" opacity="0.4" />
+      <path d="M0,180 C360,260 540,120 900,210 C1200,280 1340,170 1440,220" stroke="currentColor" stroke-width="0.75" opacity="0.2" />
+    </svg>
   </div>
 
   <div class="relative mx-auto max-w-6xl px-6">
-    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-      <!-- Text Content -->
-      <div class="flex-1 text-center md:text-left hero-content">
-        <p class="text-accent font-body font-medium text-lg mb-4">
-          Hi, saya
-        </p>
-        <h1 class="text-text-primary mb-4">
-          Helmi Aziz
+    <div class="flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-16">
+      
+      <!-- Text Content (Left Column) -->
+      <div class="flex-1 text-center md:text-left hero-content z-10">
+        <!-- Eyebrow Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-accent-soft text-accent border border-accent/25 mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span>FULL STACK WEB DEVELOPER</span>
+        </div>
+
+        <!-- Headline (Editorial Style like Reference) -->
+        <h1 class="text-text-primary mb-5 font-display font-bold leading-[1.1] tracking-tight">
+          I'm Developer<br />
+          <span class="text-accent">Helmi Aziz</span>
         </h1>
-        <p class="font-body text-xl md:text-2xl text-text-secondary mb-8 max-w-[50ch]">
-          Full Stack Web Developer
+
+        <!-- Short Subtitle Paragraph -->
+        <p class="font-body text-base sm:text-lg text-text-secondary mb-8 max-w-[52ch] leading-relaxed">
+          Mahasiswa Teknik Informatika di Universitas Pamulang yang berfokus merancang dan membangun sistem web full stack yang responsif, performan, dan berorientasi solusi nyata.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
           <a
             href="#projects"
-            class="inline-flex items-center justify-center px-6 py-3 rounded-lg
-                   bg-accent text-white font-medium
-                   hover:bg-accent-hover transition-colors"
+            class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg
+                   bg-accent text-white font-medium shadow-sm
+                   hover:bg-accent-hover transition-all"
           >
-            Lihat Project Saya
+            Lihat Project
           </a>
           <a
             href="#contact"
-            class="inline-flex items-center justify-center px-6 py-3 rounded-lg
-                   border border-border text-text-primary font-medium
-                   hover:border-accent hover:text-accent transition-colors"
+            class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg
+                   border border-border bg-surface text-text-primary font-medium
+                   hover:border-accent hover:text-accent transition-all"
           >
             Hubungi Saya
           </a>
         </div>
       </div>
 
-      <!-- Photo -->
-      <div class="flex-shrink-0">
-        <div class="w-56 h-56 md:w-72 md:h-72 rounded-2xl overflow-hidden
-                    border-2 border-border bg-surface shadow-lg">
+      <!-- Photo & Visual Graphics (Right Column) -->
+      <div class="flex-shrink-0 relative flex items-center justify-center pt-6 md:pt-0">
+        <!-- Soft Radial Glow Backdrop -->
+        <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-accent/15 dark:bg-accent/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Concentric Decorative Ring Behind Cutout -->
+        <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border-2 border-dashed border-accent/25 pointer-events-none animate-[spin_60s_linear_infinite]" aria-hidden="true"></div>
+        <div class="absolute w-72 h-72 sm:w-92 sm:h-92 rounded-full border border-accent/15 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Cutout Image of Helmi -->
+        <div class="relative z-10">
           <Image
             src={helmiPhoto}
             alt="Helmi Aziz — Full Stack Web Developer"
-            class="w-full h-full object-cover object-top"
+            class="w-auto h-72 sm:h-88 md:h-[420px] lg:h-[480px] object-contain drop-shadow-2xl select-none"
             loading="eager"
           />
+
+          <!-- Floating Badge 1: Tech Stack Pill (Bottom Left) -->
+          <div class="absolute -bottom-3 -left-3 sm:-left-6 bg-surface/95 dark:bg-surface/95 backdrop-blur-md border border-border px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-accent-soft flex items-center justify-center text-accent flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-text-primary font-body">Full Stack Dev</p>
+              <p class="text-[11px] text-text-secondary font-mono">React · Laravel · Node</p>
+            </div>
+          </div>
+
+          <!-- Floating Badge 2: Experience / Status Pill (Top Right) -->
+          <div class="absolute top-4 -right-2 sm:-right-4 bg-surface/95 dark:bg-surface/95 backdrop-blur-md border border-border px-3.5 py-2 rounded-xl shadow-lg flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <p class="text-xs font-medium text-text-primary font-body">Open for Projects</p>
+          </div>
         </div>
+
       </div>
+
     </div>
   </div>
 </section>
 
 <style>
-  /* Signature animation — only on hero, only on load */
+  /* Signature reveal animation on page load */
   @media (prefers-reduced-motion: no-preference) {
     .hero-content {
       animation: heroReveal 0.6s ease-out both;
@@ -75,7 +118,7 @@ import helmiPhoto from "../../assets/helmi.jpg";
     @keyframes heroReveal {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(20px);
       }
       to {
         opacity: 1;
