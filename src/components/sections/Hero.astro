@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import helmiPhoto from "../../assets/helmi.jpg";
+
 // Hero section — the ONE signature visual moment
 ---
 
@@ -50,10 +53,12 @@
       <div class="flex-shrink-0">
         <div class="w-56 h-56 md:w-72 md:h-72 rounded-2xl overflow-hidden
                     border-2 border-border bg-surface shadow-lg">
-          <!-- Placeholder — ganti dengan foto asli Helmi -->
-          <div class="w-full h-full flex items-center justify-center bg-accent-soft">
-            <span class="font-display text-5xl md:text-6xl font-bold text-accent">HA</span>
-          </div>
+          <Image
+            src={helmiPhoto}
+            alt="Helmi Aziz — Full Stack Web Developer"
+            class="w-full h-full object-cover object-top"
+            loading="eager"
+          />
         </div>
       </div>
     </div>
