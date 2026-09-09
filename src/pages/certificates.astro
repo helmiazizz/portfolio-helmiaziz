@@ -131,9 +131,9 @@ const certificates: Certificate[] = [
           <article class="group rounded-2xl border border-border bg-surface hover:border-accent/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-md">
             
             <div>
-              <!-- Compact Certificate Preview (inside card with elegant padding & border) -->
+              <!-- Compact Certificate Preview Thumbnail -->
               <div class="p-6 sm:p-7 pb-0 sm:pb-0">
-                <div class="relative h-44 sm:h-52 w-full overflow-hidden rounded-xl bg-bg/60 border border-border/80 group-hover:border-accent/30 transition-all">
+                <div class="relative h-32 sm:h-36 w-full overflow-hidden rounded-xl bg-bg/60 border border-border/80 group-hover:border-accent/30 transition-all">
                   <img
                     src={cert.previewImage}
                     alt={`Sertifikat ${cert.title}`}
@@ -187,27 +187,27 @@ const certificates: Certificate[] = [
               </div>
             </div>
 
-            <!-- Card Footer: Credential ID & Equal Action Buttons -->
-            <div class="px-6 pb-6 sm:px-8 sm:pb-8 pt-4 border-t border-border/80 bg-surface flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <!-- Card Footer: Credential ID & Equal-Sized Action Buttons -->
+            <div class="px-6 pb-6 sm:px-8 sm:pb-8 pt-5 border-t border-border/80 bg-surface flex flex-col gap-4">
               
-              <!-- Clean Proportional Credential ID -->
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-mono text-text-secondary/70 uppercase">Credential:</span>
+              <!-- Clean Proportional Credential ID Row -->
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-text-secondary/70 uppercase tracking-wider">Credential ID:</span>
                 <span class="text-xs font-mono font-semibold text-text-primary bg-bg px-2.5 py-1 rounded border border-border tracking-wider">
                   {cert.credentialId}
                 </span>
               </div>
 
-              <!-- Action Buttons: Setara dan serasi -->
-              <div class="flex items-center gap-2.5 flex-shrink-0">
+              <!-- Action Buttons: Setara 50:50 dengan jarak lega, tidak mepet -->
+              <div class="grid grid-cols-2 gap-3.5 w-full">
                 <a
                   href={cert.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors"
+                  class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors text-center"
                   title="Lihat Dokumen Sertifikat"
                 >
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
@@ -218,10 +218,10 @@ const certificates: Certificate[] = [
                   href={cert.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors"
+                  class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-medium border border-border bg-bg text-text-primary hover:border-accent hover:text-accent transition-colors text-center"
                   title="Verifikasi keabsahan sertifikat di situs resmi penerbit"
                 >
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
                   <span>Verifikasi</span>
