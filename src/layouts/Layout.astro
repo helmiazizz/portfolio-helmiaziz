@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import ResumeModal from "../components/ResumeModal.astro";
 
 interface Props {
   title?: string;
@@ -67,6 +66,5 @@ const ogImage = new URL("/og-image.png", Astro.site ?? "https://helmiaziz.dev");
   </head>
   <body class="theme-transition min-h-screen">
     <slot />
-    <ResumeModal />
   </body>
 </html>
