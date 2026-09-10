@@ -12,7 +12,7 @@ const {
   description = "Portfolio Helmi Aziz, mahasiswa Teknik Informatika & Full Stack Web Developer. Lihat project dan pengalaman saya.",
 } = Astro.props;
 
-const ogImage = new URL("/og-image.png", Astro.site ?? "https://helmiaziz.dev");
+const ogImage = new URL("/og-image.png", Astro.site ?? "https://helmiaziz.vercel.app");
 ---
 
 <!doctype html>
@@ -35,7 +35,29 @@ const ogImage = new URL("/og-image.png", Astro.site ?? "https://helmiaziz.dev");
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Helmi Aziz" />
+    <meta name="keywords" content="Helmi Aziz, Full Stack Web Developer, Portofolio Helmi Aziz, Software Engineer, Web Developer Indonesia, Spring Boot, Node.js, Express, Machine Learning, Universitas Pamulang" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={Astro.url.href} />
+
+    <!-- Structured Data (JSON-LD) for Google Search Engine -->
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Helmi Aziz",
+        "jobTitle": "Full Stack Web Developer",
+        "url": "https://helmiaziz.vercel.app",
+        "sameAs": [
+          "https://github.com/helmiazizz",
+          "https://www.linkedin.com/in/helmi-aziz/",
+          "https://www.instagram.com/helmiazizz/"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Pamulang"
+        }
+      }
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
