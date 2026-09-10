@@ -1,0 +1,62 @@
+---
+// InteractiveEffects.astro — Lightweight, 60fps Scroll Reveal & Cursor Spotlight
+---
+
+<script>
+  function setupInteractiveEffects() {
+    // 1. SCROLL REVEAL via IntersectionObserver
+    const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealElements = document.querySelectorAll(".scroll-reveal");
+
+    if (isReducedMotion) {
+      revealElements.forEach((el) => el.classList.add("is-revealed"));
+    } else if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          rootMargin: "0px 0px -40px 0px",
+          threshold: 0.08,
+        }
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add("is-revealed"));
+    }
+
+    // 2. SPOTLIGHT GLOW on .spotlight-card (60fps rAF throttle)
+    const spotlightCards = document.querySelectorAll<HTMLElement>(".spotlight-card");
+    spotlightCards.forEach((card) => {
+      let rafId: number | null = null;
+
+      card.addEventListener("mousemove", (e: MouseEvent) => {
+        if (rafId) cancelAnimationFrame(rafId);
+
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", `${x}px`);
+          card.style.setProperty("--mouse-y", `${y}px`);
+        });
+      });
+
+      card.addEventListener("mouseleave", () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        card.style.removeProperty("--mouse-x");
+        card.style.removeProperty("--mouse-y");
+      });
+    });
+  }
+
+  // Run on initial load and on Astro page transitions
+  setupInteractiveEffects();
+  document.addEventListener("astro:after-swap", setupInteractiveEffects);
+</script>

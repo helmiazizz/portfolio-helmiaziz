@@ -169,8 +169,9 @@ const projects: Project[] = [
     <div class="space-y-8">
       {projects.map((project) => (
         <article
-          class="group relative rounded-2xl border border-border bg-surface hover:border-accent/40 p-6 md:p-8 transition-all duration-300 shadow-xs hover:shadow-md"
+          class="group spotlight-card scroll-reveal relative rounded-2xl border border-border bg-surface hover:border-accent/40 p-6 md:p-8 transition-all duration-300 shadow-xs hover:shadow-md"
         >
+          <div class="relative z-10">
 
           <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
             <div>
@@ -273,6 +274,7 @@ const projects: Project[] = [
                 </span>
               );
             })}
+          </div>
           </div>
         </article>
       ))}

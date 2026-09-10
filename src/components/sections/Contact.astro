@@ -54,17 +54,18 @@ const contacts: ContactItem[] = [
       id="contact-heading"
     />
 
-    <div class="grid sm:grid-cols-2 gap-4 max-w-2xl">
+    <div class="grid sm:grid-cols-2 gap-4 max-w-2xl scroll-reveal">
       {contacts.map((contact) => (
         <a
           href={contact.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="group flex items-center justify-between p-4 sm:p-5 rounded-2xl
+          class="group spotlight-card flex items-center justify-between p-4 sm:p-5 rounded-2xl
                  border border-border bg-surface hover:bg-surface/90
                  hover:border-accent/40 hover:-translate-y-0.5
                  transition-all duration-200 shadow-xs hover:shadow-sm"
         >
+          <div class="relative z-10 flex items-center justify-between w-full">
           <div class="flex items-center gap-4">
             <!-- Authentic Brand Icon Container -->
             <div
@@ -120,6 +121,7 @@ const contacts: ContactItem[] = [
           >
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
+          </div>
         </a>
       ))}
     </div>

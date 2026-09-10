@@ -30,7 +30,7 @@ const education = [
       id="experience-heading"
     />
 
-    <div class="grid md:grid-cols-2 gap-12 md:gap-16">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 scroll-reveal">
       <!-- Experience -->
       <div>
         <h3 class="text-sm font-semibold uppercase tracking-wider text-text-secondary mb-6 font-body">
@@ -80,27 +80,29 @@ const education = [
     </div>
 
     <!-- Enhanced Link to Certificates Page Banner -->
-    <div class="mt-16 p-6 sm:p-8 rounded-2xl border border-border bg-bg/60 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs hover:border-accent/40 transition-colors">
-      <div class="flex items-center gap-4 text-center sm:text-left">
-        <div class="w-12 h-12 rounded-xl bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    <div class="mt-16 p-6 sm:p-8 rounded-2xl border border-border bg-bg/60 spotlight-card scroll-reveal shadow-xs hover:border-accent/40 transition-colors">
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 text-center sm:text-left">
+          <div class="w-12 h-12 rounded-xl bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-text-primary text-lg">Sertifikasi & Kredensial Resmi</p>
+            <p class="text-xs sm:text-sm text-text-secondary font-body mt-0.5">7 sertifikat kompetensi terverifikasi (AI Robotics, Machine Learning, Python, Java).</p>
+          </div>
+        </div>
+        <a
+          href="/certificates"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-surface text-sm font-medium text-text-primary hover:border-accent hover:text-accent transition-all flex-shrink-0 shadow-xs hover:shadow-sm"
+        >
+          <span>Lihat Semua Sertifikat (7)</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-        </div>
-        <div>
-          <p class="font-display font-bold text-text-primary text-lg">Sertifikasi & Kredensial Resmi</p>
-          <p class="text-xs sm:text-sm text-text-secondary font-body mt-0.5">7 sertifikat kompetensi terverifikasi (AI Robotics, Machine Learning, Python, Java).</p>
-        </div>
+        </a>
       </div>
-      <a
-        href="/certificates"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-surface text-sm font-medium text-text-primary hover:border-accent hover:text-accent transition-all flex-shrink-0 shadow-xs hover:shadow-sm"
-      >
-        <span>Lihat Semua Sertifikat (7)</span>
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      </a>
     </div>
   </div>
 </section>

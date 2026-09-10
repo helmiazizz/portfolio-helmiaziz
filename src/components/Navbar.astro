@@ -15,6 +15,13 @@ const navLinks = [
   id="navbar"
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
 >
+  <!-- Thin Scroll Progress Indicator -->
+  <div
+    id="scroll-progress-bar"
+    class="absolute top-0 left-0 h-[2.5px] bg-accent transition-all duration-75 pointer-events-none"
+    style="width: 0%;"
+  ></div>
+
   <nav
     class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between"
     aria-label="Main navigation"
@@ -112,9 +119,18 @@ const navLinks = [
       });
     });
 
-    // Navbar background on scroll
+    // Navbar background & scroll progress
     function handleScroll() {
       if (!navbar) return;
+
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      const progressBar = document.getElementById("scroll-progress-bar");
+      if (progressBar) {
+        progressBar.style.width = `${scrolled}%`;
+      }
+
       if (window.scrollY > 20) {
         navbar.classList.add("bg-bg/90", "backdrop-blur-md", "shadow-sm");
       } else {
