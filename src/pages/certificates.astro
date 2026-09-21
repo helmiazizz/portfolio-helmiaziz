@@ -19,6 +19,20 @@ interface Certificate {
 
 const certificates: Certificate[] = [
   {
+    title: "CCNA: Enterprise Networking, Security, and Automation",
+    issuer: "Cisco Networking Academy",
+    date: "September 2026",
+    credentialId: "99ea2f6b-def8-47d6-8767-21886eb2b1f7",
+    verificationUrl: "https://www.credly.com/badges/99ea2f6b-def8-47d6-8767-21886eb2b1f7",
+    fileUrl: "/certificates/cisco-ccna-enterprise-networking.pdf",
+    previewImage: "/certificates/cisco-ccna-enterprise-networking.png",
+    type: "PDF",
+    hours: "Student Level Credential",
+    skills: ["Computer Networks", "OSPFv2", "Network Security", "ACLs", "NAT", "WAN", "QoS", "Network Virtualization", "Automation"],
+    description:
+      "Sertifikasi penyelesaian kursus tingkat lanjut CCNA dari Cisco Networking Academy yang memverifikasi kecakapan dalam konfigurasi routing single-area OSPFv2, mitigasi ancaman keamanan jaringan melalui ACLs, konfigurasi NAT pada edge router, skalabilitas arsitektur WAN, Quality of Service (QoS), serta implementasi virtualisasi jaringan, Software-Defined Networking (SDN), dan otomasi jaringan.",
+  },
+  {
     title: "AI for Robotics — Sertifikat Kompetensi",
     issuer: "Ioda Academy · Univ. Cakrawala",
     date: "Agustus 2026",
@@ -119,7 +133,7 @@ const certificates: Certificate[] = [
 
 <Layout
   title="Sertifikat & Lisensi — Helmi Aziz"
-  description="Daftar sertifikasi kompetensi, pelatihan, dan pencapaian profesional Helmi Aziz di bidang Machine Learning, Python, Java, dan Software Development."
+  description="Daftar sertifikasi kompetensi, pelatihan, dan pencapaian profesional Helmi Aziz di bidang Computer Networking (CCNA), Machine Learning, Python, Java, dan Software Development."
 >
   <Navbar />
 
@@ -149,14 +163,14 @@ const certificates: Certificate[] = [
           Sertifikat & Lisensi
         </h1>
         <p class="text-text-secondary text-base sm:text-lg max-w-[62ch] font-body leading-relaxed">
-          Kumpulan sertifikasi kompetensi resmi dan pelatihan terverifikasi yang telah saya selesaikan untuk terus memperdalam keahlian di bidang software engineering, Java, Python, dan Machine Learning.
+          Kumpulan sertifikasi kompetensi resmi dan pelatihan terverifikasi yang telah saya selesaikan untuk terus memperdalam keahlian di bidang computer networking, software engineering, Java, Python, dan Machine Learning.
         </p>
       </div>
 
       <!-- Certificate Grid: Spaced out, balanced, and visually harmonious -->
       <div class="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
         {certificates.map((cert) => (
-          <article class="group rounded-2xl border border-border bg-surface hover:border-accent/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1">
+          <article class="group spotlight-card rounded-2xl border border-border bg-surface hover:border-accent/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1">
             
             <div>
               <!-- Compact Certificate Preview Thumbnail (Full view without crop) -->
