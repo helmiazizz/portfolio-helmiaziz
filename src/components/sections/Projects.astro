@@ -1,281 +1,132 @@
 ---
 import SectionHeading from "../SectionHeading.astro";
-import {
-  siNodedotjs,
-  siExpress,
-  siMysql,
-  siJavascript,
-  siCss,
-  siWhatsapp,
-  siPhp,
-  siBootstrap,
-  siGit,
-  siXampp,
-  siOpenjdk,
-  siApacheant,
-  siSpringboot,
-  siHibernate,
-  siThymeleaf,
-  siPython,
-  siScikitlearn,
-  siPandas,
-  siNumpy,
-  siJupyter,
-} from "simple-icons";
-
-interface Project {
-  title: string;
-  type: string;
-  context: string;
-  approach: string;
-  tech: string[];
-  links?: { label: string; url: string }[];
-}
-
-const techIconMap: Record<string, { path?: string; color: string; custom?: string }> = {
-  "Node.js": { path: siNodedotjs.path, color: "#5FA04E" },
-  "Express.js": { path: siExpress.path, color: "#A3A3A3" },
-  "MySQL": { path: siMysql.path, color: "#4479A1" },
-  "Vanilla JavaScript": { path: siJavascript.path, color: "#F7DF1E" },
-  "JavaScript": { path: siJavascript.path, color: "#F7DF1E" },
-  "CSS3": { path: siCss.path, color: "#1572B6" },
-  "Fonnte WhatsApp API": { path: siWhatsapp.path, color: "#25D366" },
-  "RESTful API": { color: "#3FD0C7", custom: "api" },
-  "PHP": { path: siPhp.path, color: "#777BB4" },
-  "Bootstrap 5": { path: siBootstrap.path, color: "#7952B3" },
-  "Git": { path: siGit.path, color: "#F03C2E" },
-  "XAMPP": { path: siXampp.path, color: "#FB7A24" },
-  "Java (SE)": { path: siOpenjdk.path, color: "#EA2D2E" },
-  "Java": { path: siOpenjdk.path, color: "#EA2D2E" },
-  "Java Swing": { color: "#EA2D2E", custom: "window" },
-  "JDBC": { color: "#F58220", custom: "database" },
-  "Apache Ant": { path: siApacheant.path, color: "#A81C7D" },
-  "jBCrypt": { color: "#10B981", custom: "lock" },
-  "Spring Boot": { path: siSpringboot.path, color: "#6DB33F" },
-  "JPA": { path: siHibernate.path, color: "#59666C" },
-  "Thymeleaf": { path: siThymeleaf.path, color: "#005F0F" },
-  "Python": { path: siPython.path, color: "#3776AB" },
-  "Scikit-Learn": { path: siScikitlearn.path, color: "#F7931E" },
-  "Pandas": { path: siPandas.path, color: "#E70488" },
-  "NumPy": { path: siNumpy.path, color: "#4DABCF" },
-  "Jupyter Notebook": { path: siJupyter.path, color: "#F37626" },
-  "K-Means Clustering": { color: "#A855F7", custom: "cluster" },
-  "Random Forest": { color: "#10B981", custom: "tree" },
-};
-
-const projects: Project[] = [
-  {
-    title: "Sistem Booking Berbasis Web",
-    type: "Web Application",
-    context:
-      "Dikembangkan selama magang di PT Panca Sari Jaya. Perusahaan membutuhkan sistem pemesanan yang bisa diakses online untuk menggantikan proses manual.",
-    approach:
-      "Membangun full stack web application dengan fitur booking, manajemen jadwal, dan dashboard admin. Sistem sudah berjalan dan digunakan secara aktif.",
-    tech: [
-      "Node.js",
-      "Express.js",
-      "MySQL",
-      "Vanilla JavaScript",
-      "CSS3",
-      "Fonnte WhatsApp API",
-      "RESTful API",
-    ],
-    links: [
-      { label: "Kunjungi Web", url: "https://pancasarijaya.com/" },
-    ],
-  },
-  {
-    title: "SPK Pemilihan Mentor Magang (AHP & SAW)",
-    type: "Web Application",
-    context:
-      "Proses pemilihan mentor untuk program magang internal masih dilakukan secara manual dan subjektif, sehingga perlu sistem yang lebih terstruktur.",
-    approach:
-      "Mengimplementasikan metode Analytical Hierarchy Process (AHP) dan Simple Additive Weighting (SAW) ke dalam aplikasi web untuk menghasilkan rekomendasi mentor berdasarkan kriteria yang terukur.",
-    tech: ["PHP", "MySQL", "Bootstrap 5", "JavaScript", "Git", "XAMPP"],
-    links: [
-      { label: "Repository", url: "https://github.com/helmiazizz/spkAHP-SAW" },
-    ],
-  },
-  {
-    title: "Sistem Kasir",
-    type: "Desktop Application",
-    context:
-      "Toko kecil membutuhkan solusi point-of-sale sederhana yang bisa dijalankan offline tanpa perlu koneksi internet.",
-    approach:
-      "Membangun aplikasi kasir desktop dengan fitur manajemen produk, transaksi penjualan, dan laporan penjualan harian.",
-    tech: ["Java (SE)", "Java Swing", "MySQL", "JDBC", "Apache Ant", "Git"],
-    links: [
-      { label: "Repository", url: "https://github.com/helmiazizz/toko-berkah-jaya" },
-    ],
-  },
-  {
-    title: "Aplikasi Layanan Klinik",
-    type: "Desktop Application",
-    context:
-      "Project mata kuliah pemrograman — mensimulasikan sistem administrasi klinik untuk mengelola data pasien dan jadwal dokter.",
-    approach:
-      "Mengembangkan aplikasi desktop yang mencakup pendaftaran pasien, penjadwalan kunjungan, dan rekam medis sederhana.",
-    tech: ["Java", "Java Swing", "MySQL", "JDBC", "jBCrypt", "XAMPP"],
-    links: [
-      { label: "Repository", url: "https://github.com/helmiazizz/aplikasi-klinik" },
-    ],
-  },
-  {
-    title: "Reservasi Hotel",
-    type: "Web Application",
-    context:
-      "Membutuhkan sistem reservasi kamar hotel yang memungkinkan tamu untuk melihat ketersediaan dan melakukan booking online.",
-    approach:
-      "Membangun web app dengan fitur pencarian kamar, booking real-time, dan konfirmasi reservasi otomatis.",
-    tech: ["Spring Boot", "JPA", "MySQL", "Thymeleaf", "Bootstrap 5"],
-    links: [
-      { label: "Repository", url: "https://github.com/helmiazizz/aplikasi-reservasi-hotel" },
-    ],
-  },
-  {
-    title: "Deteksi Anomali & Fraud Transaksi Keuangan",
-    type: "Data Science & Machine Learning",
-    context:
-      "Menganalisis 2.500+ entri data transaksi nasabah untuk mengidentifikasi pola anomali, segmentasi perilaku transaksi, dan mendeteksi potensi penipuan (fraud detection).",
-    approach:
-      "Menerapkan end-to-end ML workflow: EDA, Principal Component Analysis (PCA) untuk reduksi dimensi, K-Means clustering, serta evaluasi klasifikasi Decision Tree dan Random Forest dengan hyperparameter tuning.",
-    tech: [
-      "Python",
-      "Scikit-Learn",
-      "Pandas",
-      "NumPy",
-      "Jupyter Notebook",
-      "K-Means Clustering",
-      "Random Forest",
-    ],
-    links: [
-      {
-        label: "Repository",
-        url: "https://github.com/helmiazizz/financial-transaction-fraud-detection",
-      },
-    ],
-  },
-];
+import { projects } from "../../data/projects";
+import { techIconRegistry } from "../../data/tech";
 ---
 
-<section id="projects" class="py-20 md:py-28">
-  <div class="mx-auto max-w-6xl px-6">
+<section id="projects" class="py-16 md:py-24 bg-bg border-b border-border">
+  <div class="max-w-6xl mx-auto px-6">
     <SectionHeading
       title="Projects"
-      subtitle="Beberapa project yang pernah saya kerjakan."
+      subtitle="Daftar proyek aplikasi web, desktop, dan analisis data yang telah dikembangkan."
       id="projects-heading"
     />
 
-    <div class="space-y-8">
+    <div class="grid md:grid-cols-2 gap-6">
       {projects.map((project) => (
-        <article
-          class="group spotlight-card scroll-reveal relative rounded-2xl border border-border bg-surface hover:border-accent/40 p-6 md:p-8 transition-all duration-300 shadow-xs hover:shadow-md"
-        >
-          <div class="relative z-10">
+        <article class="flex flex-col justify-between h-full p-6 rounded-xl border border-border bg-surface hover:border-accent/60 transition-colors">
+          <div>
+            <!-- Category Metadata -->
+            <span class="inline-block text-xs font-mono font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-md border border-accent/20">
+              {project.type}
+            </span>
 
-          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-            <div>
-              <h3 class="text-text-primary font-display text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">
-                {project.title}
-              </h3>
-              <span class="text-sm text-text-secondary font-body mt-1 inline-block">
-                {project.type}
-              </span>
-            </div>
+            <!-- Project Title -->
+            <h3 class="font-display font-semibold text-lg sm:text-xl text-text-primary mt-3 leading-snug">
+              {project.title}
+            </h3>
 
-            {/* Links */}
-            {project.links && project.links.length > 0 && (
-              <div class="flex gap-3 flex-shrink-0">
-                {project.links.map((link) => (
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium
-                           border border-border text-text-primary bg-bg
-                           hover:border-accent hover:text-accent transition-all duration-200 shadow-2xs"
-                  >
-                    <span>{link.label}</span>
-                    <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                ))}
+            <!-- Objective Description: Context & Approach -->
+            <div class="mt-4 space-y-3">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">
+                  Konteks
+                </p>
+                <p class="text-[15px] leading-relaxed text-text-secondary">
+                  {project.context}
+                </p>
               </div>
-            )}
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">
+                  Pendekatan
+                </p>
+                <p class="text-[15px] leading-relaxed text-text-secondary">
+                  {project.approach}
+                </p>
+              </div>
+            </div>
+
+            <!-- Tech Stack Pills -->
+            <div class="flex flex-wrap gap-2 mt-5">
+              {project.tech.map((techKey) => {
+                const icon = techIconRegistry[techKey];
+                return (
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-surface-elevated text-text-primary border border-border">
+                    {icon?.path ? (
+                      <svg
+                        role="img"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        class:list={["w-3.5 h-3.5 shrink-0", icon.darkModeInvert && "dark-icon-invert"]}
+                        style={`color: ${icon.color}; fill: currentColor;`}
+                      >
+                        <path d={icon.path} />
+                      </svg>
+                    ) : icon?.customIcon === "api" ? (
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 shrink-0 text-accent">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    ) : icon?.customIcon === "database" ? (
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 shrink-0 text-accent">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                      </svg>
+                    ) : icon?.customIcon === "window" ? (
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 shrink-0 text-accent">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                      </svg>
+                    ) : icon?.customIcon === "lock" ? (
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 shrink-0 text-accent">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                    ) : icon?.customIcon === "cluster" ? (
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 shrink-0 text-accent">
+                        <circle cx="7" cy="8" r="3" />
+                        <circle cx="16" cy="16" r="3" />
+                        <circle cx="17" cy="7" r="2" />
+                      </svg>
+                    ) : icon?.customIcon === "tree" ? (
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 shrink-0 text-accent">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L6 8h4v6H8l4 6 4-6h-2V8h4L12 2z" />
+                      </svg>
+                    ) : (
+                      <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{techKey}</span>
+                  </span>
+                );
+              })}
+            </div>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-4 mb-6">
-            <div>
-              <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">Konteks</p>
-              <p class="text-text-secondary text-sm leading-relaxed font-body">{project.context}</p>
-            </div>
-            <div>
-              <p class="text-xs font-mono uppercase tracking-wider text-text-secondary mb-1">Pendekatan</p>
-              <p class="text-text-secondary text-sm leading-relaxed font-body">{project.approach}</p>
-            </div>
-          </div>
-
-          <!-- Project Tech Stack with Authentic Brand Logos -->
-          <div class="flex flex-wrap gap-2 pt-2 border-t border-border/60">
-            {project.tech.map((t) => {
-              const iconData = techIconMap[t];
-              return (
-                <span
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-xs font-mono font-medium
-                         bg-bg text-text-primary border border-border/80 hover:border-accent/40
-                         transition-colors duration-200 select-none shadow-2xs"
+          <!-- Bottom-Aligned Action Links -->
+          {project.links && project.links.length > 0 && (
+            <div class="pt-5 mt-5 border-t border-border flex flex-wrap gap-3">
+              {project.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-border bg-surface-elevated text-text-primary hover:border-accent hover:text-accent transition-colors"
                 >
-                  {/* Brand Icon */}
-                  {iconData?.path ? (
-                    <svg
-                      role="img"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      class="w-3.5 h-3.5 flex-shrink-0"
-                      style={`color: ${iconData.color}; fill: currentColor;`}
-                    >
-                      <path d={iconData.path} />
-                    </svg>
-                  ) : iconData?.custom === "api" ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#3FD0C7]">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                  ) : iconData?.custom === "database" ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#F58220]">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-                    </svg>
-                  ) : iconData?.custom === "window" ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#EA2D2E]">
-                      <rect x="3" y="4" width="18" height="16" rx="2" />
-                      <line x1="3" y1="9" x2="21" y2="9" />
-                      <line x1="8" y1="6.5" x2="8" y2="6.5" />
-                    </svg>
-                  ) : iconData?.custom === "lock" ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#10B981]">
-                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                    </svg>
-                  ) : iconData?.custom === "cluster" ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#A855F7]">
-                      <circle cx="7" cy="8" r="3" />
-                      <circle cx="16" cy="16" r="3" />
-                      <circle cx="17" cy="7" r="2" />
-                    </svg>
-                  ) : iconData?.custom === "tree" ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 flex-shrink-0 text-[#10B981]">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L6 8h4v6H8l4 6 4-6h-2V8h4L12 2z" />
-                    </svg>
-                  ) : (
-                    <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                  )}
-                  <span>{t}</span>
-                </span>
-              );
-            })}
-          </div>
-          </div>
+                  <span>{link.label}</span>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    aria-hidden="true"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          )}
         </article>
       ))}
     </div>

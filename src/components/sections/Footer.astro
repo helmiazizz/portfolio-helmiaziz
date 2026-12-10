@@ -1,20 +1,15 @@
 ---
-interface Props {
-  class?: string;
-}
-
-const { class: className = "" } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class:list={["py-10 border-t border-border", className]}>
-  <div class="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p class="text-sm text-text-secondary font-body">
-      &copy; {year} Helmi Aziz
+<footer class="border-t border-border bg-bg py-8">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-text-secondary">
+      &copy; {year} Helmi Aziz. All rights reserved.
     </p>
     <a
       href="#"
-      class="text-sm text-text-secondary hover:text-accent transition-colors font-body"
+      class="text-sm font-medium text-text-secondary hover:text-accent transition-colors"
     >
       Kembali ke atas
     </a>
