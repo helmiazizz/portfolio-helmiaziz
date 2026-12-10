@@ -1,12 +1,12 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import helmiPhoto from "../../assets/helmi-cutout.png";
 import { heroContent } from "../../data/profile";
 import { projects } from "../../data/projects";
 import { certificates } from "../../data/certificates";
 ---
 
-<section class="hero-studio-canvas relative overflow-x-clip border-b border-border pt-12 md:pt-16 lg:pt-0 pb-0">
+<section class="hero-studio-canvas relative overflow-x-hidden border-b border-border pt-12 md:pt-16 lg:pt-0 pb-0">
   <div class="relative z-10 mx-auto max-w-6xl px-6">
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 lg:items-end">
       <!-- Left Column: Editorial Intro, CTA, Stats -->
@@ -15,7 +15,7 @@ import { certificates } from "../../data/certificates";
           {heroContent.badge}
         </p>
 
-        <h1 class="font-display font-bold text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.06] tracking-[-0.03em] text-text-primary">
+        <h1 class="hero-title font-display font-bold text-text-primary">
           {heroContent.heading}
         </h1>
 
@@ -57,7 +57,7 @@ import { certificates } from "../../data/certificates";
         </div>
 
         <!-- Editorial Stats Strip -->
-        <div class="grid grid-cols-3 divide-x divide-border w-full max-w-lg pt-7 mt-9 border-t border-border">
+        <div class="hero-stats-strip grid grid-cols-3 divide-x divide-border w-full max-w-lg pt-7 mt-9 border-t border-border">
           <div class="pr-2 sm:pr-6">
             <p class="font-display font-bold tabular-nums text-2xl sm:text-[26px] text-text-primary leading-none">
               {projects.length}+
@@ -87,15 +87,20 @@ import { certificates } from "../../data/certificates";
 
       <!-- Right Column: Unboxed Cutout Portrait -->
       <div class="lg:col-span-5 relative flex justify-center self-end pt-0 lg:pt-8 pb-0">
-        <Image
+        <Picture
           src={helmiPhoto}
           alt={heroContent.portraitAlt}
           widths={[360, 480, 640, 760]}
           sizes="(max-width: 639px) 230px, (max-width: 767px) 270px, (max-width: 1023px) 320px, 380px"
-          format="webp"
+          formats={["webp"]}
+          fallbackFormat="png"
           loading="eager"
           fetchpriority="high"
-          class="relative z-10 block w-full max-w-[230px] sm:max-w-[270px] md:max-w-[320px] lg:max-w-[380px] h-auto object-contain object-bottom select-none hero-portrait-mask"
+          pictureAttributes={{
+            class:
+              "relative z-10 block w-full max-w-[230px] sm:max-w-[270px] md:max-w-[320px] lg:max-w-[380px]",
+          }}
+          class="block w-full h-auto object-contain object-bottom select-none hero-portrait-mask"
         />
       </div>
     </div>
