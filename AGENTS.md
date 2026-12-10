@@ -15,7 +15,7 @@ Aturan ini berlaku otomatis untuk seluruh agen dan sub-agent yang bekerja di rep
 ## 2. Anti AI Slop (Standar Visual)
 - Tidak ada gradient neon ungu/cyan berlebihan, efek glow berlebihan, glassmorphism murahan, atau dekorasi background acak yang menurunkan keterbacaan.
 - Tidak ada animasi `pulse`, `bounce`, atau efek hover agresif (seperti pergeseran kartu ekstrem atau spotlight gimmicky) yang mengganggu fokus membaca.
-- Dilarang menambahkan dekorasi pola template AI tanpa fungsi seperti nomor indeks palsu (`01 / PROFILE`, `01 / ...` yang tidak konsisten di seluruh section) atau garis strip horizontal dekoratif di depan teks yang menyerupai dash.
+- Dilarang menambahkan dekorasi pola template AI tanpa fungsi seperti latar grid kotak-kotak (`linear-gradient` grid/dot-matrix wallpaper), lingkaran aura glow di belakang foto, nomor indeks palsu (`01 / PROFILE`, `01 / ...` yang tidak konsisten di seluruh section), atau garis strip horizontal dekoratif di depan teks yang menyerupai dash.
 - Setiap elemen visual harus memiliki fungsi hierarki atau navigasi yang jelas.
 
 ## 3. Palet Warna Light Mode & Dark Mode
