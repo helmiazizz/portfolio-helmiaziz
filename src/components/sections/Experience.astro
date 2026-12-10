@@ -1,108 +1,121 @@
 ---
 import SectionHeading from "../SectionHeading.astro";
-
-const experience = [
-  {
-    role: "Fullstack Web Developer",
-    company: "PT Panca Sari Jaya",
-    type: "Magang",
-    period: "4 Bulan", // Helmi: ganti dengan periode aktual, misal "Mei – Agustus 2025"
-    description:
-      "Membangun sistem booking berbasis web untuk kebutuhan operasional perusahaan. Bertanggung jawab atas pengembangan frontend dan backend, dari desain database sampai deployment.",
-  },
-];
-
-const education = [
-  {
-    degree: "S1 Teknik Informatika",
-    institution: "Universitas Pamulang",
-    period: "2023 – Sekarang",
-    description:
-      "Fokus pada pengembangan software dan web development. Aktif mengerjakan project-project praktikum yang menerapkan teori ke aplikasi nyata.",
-  },
-];
+import { experiences, educations } from "../../data/profile";
+import { certificates } from "../../data/certificates";
 ---
 
-<section id="experience" class="py-20 md:py-28 bg-surface">
-  <div class="mx-auto max-w-6xl px-6">
+<section id="experience" class="py-16 md:py-24 bg-bg border-b border-border">
+  <div class="max-w-6xl mx-auto px-6">
     <SectionHeading
       title="Experience & Education"
+      subtitle="Riwayat pengalaman kerja praktik, pendidikan tinggi, dan ringkasan kredensial resmi."
       id="experience-heading"
     />
 
-    <div class="grid md:grid-cols-2 gap-12 md:gap-16 scroll-reveal">
-      <!-- Experience -->
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-text-secondary mb-6 font-body">
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Experience Column -->
+      <div class="p-6 rounded-xl border border-border bg-surface h-full flex flex-col">
+        <h3 class="text-xs font-mono font-medium uppercase tracking-wider text-text-secondary mb-6">
           Experience
         </h3>
+
         <div class="space-y-6">
-          {experience.map((exp) => (
-            <div class="relative pl-6 border-l-2 border-accent/30 group">
-              <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-accent ring-4 ring-surface transition-transform duration-300 group-hover:scale-125"></div>
-              <div class="mb-1">
-                <h3 class="text-text-primary font-display font-bold text-lg">
-                  {exp.role}
-                </h3>
-                <p class="text-accent font-medium text-sm">
-                  {exp.company}
-                  <span class="text-text-secondary font-normal"> · {exp.type}</span>
-                </p>
-              </div>
-              <p class="text-xs text-text-secondary mb-2 font-body font-mono">{exp.period}</p>
-              <p class="text-sm text-text-secondary leading-relaxed">{exp.description}</p>
+          {experiences.map((exp) => (
+            <div class="relative pl-5 border-l-2 border-border">
+              <span
+                class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-accent"
+                aria-hidden="true"
+              ></span>
+              <h4 class="font-display font-semibold text-lg text-text-primary leading-snug">
+                {exp.role}
+              </h4>
+              <p class="text-sm font-medium text-accent mt-1">
+                {exp.company}
+                <span class="text-text-secondary font-normal"> · {exp.type}</span>
+              </p>
+              <p class="text-xs font-mono text-text-secondary mt-1.5">
+                {exp.period}
+              </p>
+              <p class="text-[15px] text-text-secondary leading-relaxed mt-3">
+                {exp.description}
+              </p>
             </div>
           ))}
         </div>
       </div>
 
-      <!-- Education -->
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-text-secondary mb-6 font-body">
+      <!-- Education Column -->
+      <div class="p-6 rounded-xl border border-border bg-surface h-full flex flex-col">
+        <h3 class="text-xs font-mono font-medium uppercase tracking-wider text-text-secondary mb-6">
           Education
         </h3>
+
         <div class="space-y-6">
-          {education.map((edu) => (
-            <div class="relative pl-6 border-l-2 border-accent/30 group">
-              <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-accent ring-4 ring-surface transition-transform duration-300 group-hover:scale-125"></div>
-              <div class="mb-1">
-                <h3 class="text-text-primary font-display font-bold text-lg">
-                  {edu.degree}
-                </h3>
-                <p class="text-accent font-medium text-sm">{edu.institution}</p>
-              </div>
-              <p class="text-xs text-text-secondary mb-2 font-body font-mono">{edu.period}</p>
-              <p class="text-sm text-text-secondary leading-relaxed">{edu.description}</p>
+          {educations.map((edu) => (
+            <div class="relative pl-5 border-l-2 border-border">
+              <span
+                class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-accent"
+                aria-hidden="true"
+              ></span>
+              <h4 class="font-display font-semibold text-lg text-text-primary leading-snug">
+                {edu.degree}
+              </h4>
+              <p class="text-sm font-medium text-accent mt-1">
+                {edu.institution}
+              </p>
+              <p class="text-xs font-mono text-text-secondary mt-1.5">
+                {edu.period}
+              </p>
+              <p class="text-[15px] text-text-secondary leading-relaxed mt-3">
+                {edu.description}
+              </p>
             </div>
           ))}
         </div>
       </div>
     </div>
 
-    <!-- Enhanced Link to Certificates Page Banner -->
-    <div class="mt-16 p-6 sm:p-8 rounded-2xl border border-border bg-bg/60 spotlight-card scroll-reveal shadow-xs hover:border-accent/40 transition-colors">
-      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div class="flex items-center gap-4 text-center sm:text-left">
-          <div class="w-12 h-12 rounded-xl bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <div>
-            <p class="font-display font-bold text-text-primary text-lg">Sertifikasi & Kredensial Resmi</p>
-            <p class="text-xs sm:text-sm text-text-secondary font-body mt-0.5">8 sertifikat kompetensi terverifikasi (Cisco CCNA, AI Robotics, Machine Learning, Python, Java).</p>
-          </div>
-        </div>
-        <a
-          href="/certificates"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-surface text-sm font-medium text-text-primary hover:border-accent hover:text-accent transition-all flex-shrink-0 shadow-xs hover:shadow-sm"
-        >
-          <span>Lihat Semua Sertifikat (8)</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+    <!-- Certifications Summary Banner -->
+    <div class="mt-6 p-6 rounded-xl border border-border bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-11 h-11 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0">
+          <svg
+            class="w-5 h-5"
+            aria-hidden="true"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
-        </a>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-base sm:text-lg text-text-primary">
+            Sertifikasi & Kredensial Resmi
+          </p>
+          <p class="text-sm text-text-secondary mt-1">
+            {certificates.length} sertifikat terverifikasi mencakup Cisco CCNA, AI for Robotics, Machine Learning, Python, dan Java.
+          </p>
+        </div>
       </div>
+
+      <a
+        href="/certificates"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-accent text-accent-fg hover:bg-accent-hover transition-colors shrink-0"
+      >
+        <span>Lihat Semua Sertifikat ({certificates.length})</span>
+        <svg
+          class="w-4 h-4"
+          aria-hidden="true"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
     </div>
   </div>
 </section>
