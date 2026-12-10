@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/sections/Footer.astro";
@@ -56,10 +56,15 @@ import { buildCertificatesJsonLd } from "../data/site";
             <div class="flex flex-col flex-1">
               <!-- Uniform Preview Thumbnail -->
               <div class="p-6 pb-0">
-                <div class="aspect-[16/10] w-full rounded-lg bg-surface-elevated border border-border flex items-center justify-center p-3 overflow-hidden">
-                  <Image
+                <div class="cert-preview-frame aspect-[16/10] w-full rounded-lg bg-surface-elevated border border-border flex items-center justify-center p-3 overflow-hidden">
+                  <Picture
                     src={cert.previewImage}
                     alt={`Pratinjau sertifikat ${cert.title}`}
+                    formats={["webp"]}
+                    fallbackFormat="jpeg"
+                    pictureAttributes={{
+                      class: "flex items-center justify-center w-full h-full",
+                    }}
                     class="max-h-full max-w-full w-auto h-auto object-contain rounded"
                     loading="lazy"
                   />
@@ -187,81 +192,98 @@ import { buildCertificatesJsonLd } from "../data/site";
 
   <Footer />
 
-  <script>
-    const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  <script is:inline>
+    (function () {
+      function legacyCopyText(text) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "0";
+        textarea.style.left = "-9999px";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
 
-    async function copyToClipboard(text: string): Promise<boolean> {
-      if (navigator.clipboard && window.isSecureContext) {
+        var copied = false;
         try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch {
-          // Fall through to legacy fallback
+          textarea.focus();
+          textarea.select();
+          if (textarea.setSelectionRange) {
+            textarea.setSelectionRange(0, 99999);
+          }
+          copied = document.execCommand("copy");
+        } catch (e) {
+          copied = false;
+        } finally {
+          document.body.removeChild(textarea);
+        }
+        return copied;
+      }
+
+      function copyToClipboard(text, callback) {
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(text)
+            .then(function () {
+              callback(true);
+            })
+            .catch(function () {
+              callback(legacyCopyText(text));
+            });
+          return;
+        }
+        callback(legacyCopyText(text));
+      }
+
+      function initCopyCredentialButtons() {
+        var buttons = document.querySelectorAll(".copy-id-btn");
+        var announcer = document.getElementById("copy-status-announcer");
+
+        for (var i = 0; i < buttons.length; i++) {
+          (function (btn) {
+            btn.onclick = function () {
+              var credentialId = btn.getAttribute("data-id");
+              if (!credentialId) return;
+
+              copyToClipboard(credentialId, function (copied) {
+                if (!copied) return;
+
+                var textSpan = btn.querySelector(".id-text");
+                if (btn._copyTimer) {
+                  window.clearTimeout(btn._copyTimer);
+                }
+
+                if (textSpan) {
+                  textSpan.textContent = "Tersalin";
+                }
+                btn.classList.add("border-accent", "text-accent", "bg-accent-soft");
+                btn.classList.remove("text-text-primary", "bg-surface-elevated", "border-border");
+
+                if (announcer) {
+                  announcer.textContent =
+                    "Credential ID " + credentialId + " berhasil disalin ke clipboard.";
+                }
+
+                btn._copyTimer = window.setTimeout(function () {
+                  var originalId = btn.getAttribute("data-id");
+                  if (textSpan && originalId) {
+                    textSpan.textContent = originalId;
+                  }
+                  btn.classList.remove("border-accent", "text-accent", "bg-accent-soft");
+                  btn.classList.add("text-text-primary", "bg-surface-elevated", "border-border");
+                  btn._copyTimer = null;
+                }, 1800);
+              });
+            };
+          })(buttons[i]);
         }
       }
 
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      } finally {
-        document.body.removeChild(textarea);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCopyCredentialButtons);
+      } else {
+        initCopyCredentialButtons();
       }
-      return copied;
-    }
-
-    function initCopyCredentialButtons(): void {
-      const buttons = document.querySelectorAll<HTMLButtonElement>(".copy-id-btn");
-      const announcer = document.getElementById("copy-status-announcer");
-
-      buttons.forEach((btn) => {
-        btn.onclick = async () => {
-          const credentialId = btn.dataset.id;
-          if (!credentialId) return;
-
-          const copied = await copyToClipboard(credentialId);
-          if (!copied) return;
-
-          const textSpan = btn.querySelector<HTMLSpanElement>(".id-text");
-          const existingTimer = copyTimers.get(btn);
-          if (existingTimer !== undefined) {
-            window.clearTimeout(existingTimer);
-          }
-
-          if (textSpan) {
-            textSpan.textContent = "Tersalin";
-          }
-          btn.classList.add("border-accent", "text-accent", "bg-accent-soft");
-          btn.classList.remove("text-text-primary", "bg-surface-elevated", "border-border");
-
-          if (announcer) {
-            announcer.textContent = `Credential ID ${credentialId} berhasil disalin ke clipboard.`;
-          }
-
-          const timerId = window.setTimeout(() => {
-            if (textSpan && btn.dataset.id) {
-              textSpan.textContent = btn.dataset.id;
-            }
-            btn.classList.remove("border-accent", "text-accent", "bg-accent-soft");
-            btn.classList.add("text-text-primary", "bg-surface-elevated", "border-border");
-            copyTimers.delete(btn);
-          }, 1800);
-
-          copyTimers.set(btn, timerId);
-        };
-      });
-    }
-
-    initCopyCredentialButtons();
-    document.addEventListener("astro:after-swap", initCopyCredentialButtons);
+    })();
   </script>
 </Layout>

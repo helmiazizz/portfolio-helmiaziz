@@ -106,39 +106,55 @@ function isActiveLink(href: string): boolean {
 <!-- Fixed navbar offset spacer -->
 <div class="h-16"></div>
 
-<script>
-  function initNavbar(): void {
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const menu = document.getElementById("mobile-menu");
-    const menuIconOpen = document.getElementById("menu-icon-open");
-    const menuIconClose = document.getElementById("menu-icon-close");
-    const menuLabel = document.getElementById("menu-label");
-    const mobileLinks = document.querySelectorAll<HTMLAnchorElement>(".mobile-nav-link");
-
-    if (!menuBtn || !menu) return;
-
-    let isOpen = false;
-
-    function setMenuState(open: boolean): void {
-      isOpen = open;
-      menu?.classList.toggle("hidden", !isOpen);
-      menuBtn?.setAttribute("aria-expanded", String(isOpen));
-      menuIconOpen?.classList.toggle("hidden", isOpen);
-      menuIconClose?.classList.toggle("hidden", !isOpen);
-      if (menuLabel) {
-        menuLabel.textContent = isOpen ? "Tutup" : "Menu";
+<script is:inline>
+  (function () {
+    function setHidden(el, shouldHide) {
+      if (!el) return;
+      if (shouldHide) {
+        el.classList.add("hidden");
+      } else {
+        el.classList.remove("hidden");
       }
     }
 
-    menuBtn.onclick = () => setMenuState(!isOpen);
+    function initNavbar() {
+      var menuBtn = document.getElementById("mobile-menu-btn");
+      var menu = document.getElementById("mobile-menu");
+      var menuIconOpen = document.getElementById("menu-icon-open");
+      var menuIconClose = document.getElementById("menu-icon-close");
+      var menuLabel = document.getElementById("menu-label");
+      var mobileLinks = document.querySelectorAll(".mobile-nav-link");
 
-    mobileLinks.forEach((link) => {
-      link.onclick = () => {
-        if (isOpen) setMenuState(false);
+      if (!menuBtn || !menu) return;
+
+      var isOpen = false;
+
+      function setMenuState(open) {
+        isOpen = open;
+        setHidden(menu, !isOpen);
+        menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        setHidden(menuIconOpen, isOpen);
+        setHidden(menuIconClose, !isOpen);
+        if (menuLabel) {
+          menuLabel.textContent = isOpen ? "Tutup" : "Menu";
+        }
+      }
+
+      menuBtn.onclick = function () {
+        setMenuState(!isOpen);
       };
-    });
-  }
 
-  initNavbar();
-  document.addEventListener("astro:after-swap", initNavbar);
+      for (var i = 0; i < mobileLinks.length; i++) {
+        mobileLinks[i].onclick = function () {
+          if (isOpen) setMenuState(false);
+        };
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initNavbar);
+    } else {
+      initNavbar();
+    }
+  })();
 </script>

@@ -33,61 +33,74 @@
   </svg>
 </button>
 
-<script>
-  let mediaListenerBound = false;
+<script is:inline>
+  (function () {
+    if (window.__themeToggleInit) return;
+    window.__themeToggleInit = true;
 
-  function readStoredTheme(): string | null {
-    try {
-      return localStorage.getItem("theme");
-    } catch {
-      return null;
+    function readStoredTheme() {
+      try {
+        return window.localStorage.getItem("theme");
+      } catch (e) {
+        return null;
+      }
     }
-  }
 
-  function writeStoredTheme(theme: string): void {
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      // Ignore storage errors in restricted browsing modes
+    function writeStoredTheme(theme) {
+      try {
+        window.localStorage.setItem("theme", theme);
+      } catch (e) {
+        // Ignore storage errors in restricted browsing modes
+      }
     }
-  }
 
-  function syncThemeAria(): void {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const buttons = document.querySelectorAll<HTMLButtonElement>(".theme-toggle-btn");
-    buttons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isDark));
-    });
-  }
+    function syncThemeAria() {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      var buttons = document.querySelectorAll(".theme-toggle-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-pressed", isDark ? "true" : "false");
+      }
+    }
 
-  function initThemeToggle(): void {
-    const buttons = document.querySelectorAll<HTMLButtonElement>(".theme-toggle-btn");
-    syncThemeAria();
+    function bindThemeButtons() {
+      var buttons = document.querySelectorAll(".theme-toggle-btn");
+      syncThemeAria();
 
-    buttons.forEach((btn) => {
-      btn.onclick = () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        const next = current === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        writeStoredTheme(next);
-        syncThemeAria();
-      };
-    });
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].onclick = function () {
+          var current = document.documentElement.getAttribute("data-theme");
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          writeStoredTheme(next);
+          syncThemeAria();
+        };
+      }
+    }
 
-    if (!mediaListenerBound) {
-      mediaListenerBound = true;
-      window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", (event) => {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindThemeButtons);
+    } else {
+      bindThemeButtons();
+    }
+
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var onMediaChange = function (event) {
           if (!readStoredTheme()) {
-            const theme = event.matches ? "dark" : "light";
+            var theme = event.matches ? "dark" : "light";
             document.documentElement.setAttribute("data-theme", theme);
             syncThemeAria();
           }
-        });
+        };
+        if (mq.addEventListener) {
+          mq.addEventListener("change", onMediaChange);
+        } else if (mq.addListener) {
+          mq.addListener(onMediaChange);
+        }
+      } catch (e) {
+        // Ignore unsupported matchMedia listeners on legacy browsers
+      }
     }
-  }
-
-  initThemeToggle();
-  document.addEventListener("astro:after-swap", initThemeToggle);
+  })();
 </script>

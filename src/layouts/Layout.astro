@@ -27,19 +27,35 @@ const keywordsContent = siteConfig.keywords.join(", ");
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1117" media="(prefers-color-scheme: dark)" />
 
-    <!-- FOUC-free theme detection before first paint -->
+    <!-- FOUC-free theme detection before first paint (ES5 legacy-safe) -->
     <script is:inline>
       (function () {
-        let stored = null;
+        var stored = null;
         try {
-          stored = localStorage.getItem("theme");
-        } catch {
+          stored = window.localStorage.getItem("theme");
+        } catch (e) {
           stored = null;
         }
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+        var prefersDark = false;
+        try {
+          prefersDark = Boolean(
+            window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        } catch (e) {
+          prefersDark = false;
+        }
+        var theme =
+          stored === "dark" || stored === "light"
+            ? stored
+            : prefersDark
+              ? "dark"
+              : "light";
         document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
@@ -73,6 +89,7 @@ const keywordsContent = siteConfig.keywords.join(", ");
     <meta name="twitter:image:alt" content={siteConfig.ogImageAlt} />
 
     <!-- Favicon -->
+    <link rel="shortcut icon" href="/favicon.png?v=2" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
     <link rel="apple-touch-icon" href="/favicon.png?v=2" />
