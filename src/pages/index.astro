@@ -8,9 +8,10 @@ import Projects from "../components/sections/Projects.astro";
 import Experience from "../components/sections/Experience.astro";
 import Contact from "../components/sections/Contact.astro";
 import Footer from "../components/sections/Footer.astro";
+import { buildHomeJsonLd } from "../data/site";
 ---
 
-<Layout>
+<Layout jsonLd={buildHomeJsonLd()}>
   <Navbar />
   <main>
     <Hero />
