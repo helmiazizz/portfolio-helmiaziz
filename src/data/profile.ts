@@ -44,7 +44,7 @@ export interface ContactItem {
 }
 
 export const heroContent: HeroContent = {
-  badge: "Full Stack Web Developer",
+  badge: "Teknik Informatika · Universitas Pamulang",
   heading: "Helmi Aziz",
   roleSubtitle: "Full Stack Web Developer",
   description:
