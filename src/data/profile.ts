@@ -84,7 +84,7 @@ export const educations: EducationItem[] = [
   {
     degree: "S1 Teknik Informatika",
     institution: "Universitas Pamulang",
-    period: "2023 - Sekarang",
+    period: "2023 s.d. Sekarang",
     description:
       "Berfokus pada rekayasa perangkat lunak dan pengembangan web. Aktif mengerjakan proyek praktikum yang menerapkan konsep pemrograman, basis data, dan sistem informasi.",
   },
