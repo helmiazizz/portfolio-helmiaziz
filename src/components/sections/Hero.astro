@@ -6,83 +6,117 @@ import { projects } from "../../data/projects";
 import { certificates } from "../../data/certificates";
 ---
 
-<section class="py-16 md:py-24 border-b border-border bg-bg">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Column: Intro, CTA, Stats -->
-      <div class="lg:col-span-7 flex flex-col items-start">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent-soft text-accent border border-accent/20 mb-5">
-          {heroContent.badge}
-        </span>
+<section class="relative overflow-x-clip bg-bg border-b border-border pt-12 md:pt-16 lg:pt-0 pb-0">
+  <div class="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-        <h1 class="font-display font-bold text-text-primary tracking-tight">
+  <div class="relative z-10 mx-auto max-w-6xl px-6">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 lg:items-end">
+      <!-- Left Column: Editorial Intro, CTA, Stats -->
+      <div class="lg:col-span-7 flex flex-col items-start pb-6 lg:py-24">
+        <p class="inline-flex items-center gap-2 text-xs font-mono text-text-secondary mb-4">
+          <span class="w-1.5 h-1.5 rounded-[1px] bg-accent shrink-0" aria-hidden="true"></span>
+          <span>{heroContent.badge}</span>
+        </p>
+
+        <h1 class="font-display font-bold text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.06] tracking-[-0.03em] text-text-primary">
           {heroContent.heading}
         </h1>
 
-        <p class="font-display font-medium text-lg sm:text-xl text-accent mt-2">
-          {heroContent.roleSubtitle}
-        </p>
+        <div class="flex items-center gap-3 mt-3">
+          <span class="w-6 h-[2px] bg-accent shrink-0" aria-hidden="true"></span>
+          <p class="font-mono text-sm sm:text-[15px] font-medium uppercase tracking-[0.06em] text-accent">
+            {heroContent.roleSubtitle}
+          </p>
+        </div>
 
-        <p class="text-[15px] sm:text-base text-text-secondary max-w-[60ch] leading-[1.65] mt-5">
+        <p class="text-[15px] sm:text-base text-text-secondary max-w-[56ch] leading-[1.7] mt-5">
           {heroContent.description}
         </p>
 
         <!-- Primary & Secondary Actions -->
-        <div class="flex flex-wrap items-center gap-3 mt-8">
+        <div class="flex flex-wrap items-center gap-3 mt-7">
           <a
             href={heroContent.primaryCta.href}
-            class="inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium bg-accent text-accent-fg hover:bg-accent-hover transition-colors"
+            class="bg-accent text-accent-fg hover:bg-accent-hover h-11 px-5 rounded-lg text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
           >
-            {heroContent.primaryCta.label}
+            <span>{heroContent.primaryCta.label}</span>
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 8h9" />
+              <path d="M8.75 4.25L12.5 8l-3.75 3.75" />
+            </svg>
           </a>
           <a
             href={heroContent.secondaryCta.href}
-            class="inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-medium border border-border bg-surface text-text-primary hover:border-accent hover:text-accent transition-colors"
+            class="border border-border bg-surface text-text-primary hover:border-accent hover:text-accent h-11 px-5 rounded-lg text-sm font-medium inline-flex items-center justify-center transition-colors"
           >
             {heroContent.secondaryCta.label}
           </a>
         </div>
 
-        <!-- Symmetrical 3-Column Stats Bar -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-md pt-8 mt-8 border-t border-border">
-          <div>
-            <p class="font-display font-bold text-2xl sm:text-3xl text-text-primary">
+        <!-- Structured Editorial Stats Bar -->
+        <div class="grid grid-cols-3 divide-x divide-border w-full max-w-lg mt-9 rounded-xl border border-border bg-surface/85">
+          <div class="px-3 py-3 sm:px-5 sm:py-4">
+            <p class="font-display font-bold tabular-nums text-xl sm:text-2xl text-text-primary">
               {projects.length}+
             </p>
-            <p class="text-xs font-mono text-text-secondary mt-1">
+            <p class="text-[11px] sm:text-xs font-mono text-text-secondary mt-1 leading-snug">
               Project Selesai
             </p>
           </div>
-          <div class="border-x border-border px-2.5 sm:px-4">
-            <p class="font-display font-bold text-2xl sm:text-3xl text-accent">
+          <div class="px-3 py-3 sm:px-5 sm:py-4">
+            <p class="font-display font-bold tabular-nums text-xl sm:text-2xl text-accent">
               {certificates.length}
             </p>
-            <p class="text-xs font-mono text-text-secondary mt-1">
+            <p class="text-[11px] sm:text-xs font-mono text-text-secondary mt-1 leading-snug">
               Sertifikasi
             </p>
           </div>
-          <div>
-            <p class="font-display font-bold text-2xl sm:text-3xl text-text-primary">
+          <div class="px-3 py-3 sm:px-5 sm:py-4">
+            <p class="font-display font-bold tabular-nums text-xl sm:text-2xl text-text-primary">
               {heroContent.stats.internshipPeriod}
             </p>
-            <p class="text-xs font-mono text-text-secondary mt-1">
+            <p class="text-[11px] sm:text-xs font-mono text-text-secondary mt-1 leading-snug">
               Pengalaman Magang
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Grounded Portrait Frame -->
-      <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-border bg-surface overflow-hidden max-w-sm mx-auto lg:ml-auto lg:mr-0">
-          <Image
-            src={helmiPhoto}
-            alt={heroContent.portraitAlt}
-            loading="eager"
-            fetchpriority="high"
-            class="w-full h-auto object-cover object-top block"
-          />
+      <!-- Right Column: Seamless Unboxed Cutout Portrait -->
+      <div class="lg:col-span-5 relative flex justify-center lg:justify-end self-end pt-2 lg:pt-12 pb-0">
+        <div
+          class="hidden lg:flex items-center gap-2 absolute top-14 right-0 pt-2.5 pr-3 border-t border-r border-border pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <span class="text-[11px] font-mono tracking-wider text-text-secondary/70">
+            01 / PROFILE
+          </span>
         </div>
+
+        <div
+          class="hero-portrait-backdrop pointer-events-none absolute inset-x-0 bottom-0 h-[88%]"
+          aria-hidden="true"
+        ></div>
+
+        <Image
+          src={helmiPhoto}
+          alt={heroContent.portraitAlt}
+          widths={[360, 480, 640, 800]}
+          sizes="(max-width: 640px) 260px, (max-width: 1024px) 310px, 420px"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="relative z-10 block w-full max-w-[260px] sm:max-w-[310px] lg:max-w-[420px] lg:-translate-x-2 h-auto object-contain object-bottom select-none hero-portrait-mask"
+        />
       </div>
     </div>
   </div>
