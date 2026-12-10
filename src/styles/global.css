@@ -157,7 +157,7 @@
   background-color: var(--hero-bg-top);
   background-image:
     radial-gradient(
-      ellipse 62% 78% at 76% 62%,
+      ellipse 62% 78% at 73% 52%,
       var(--hero-studio-light) 0%,
       var(--hero-studio-tint) 42%,
       transparent 74%
@@ -187,9 +187,7 @@
 }
 
 .hero-portrait-mask {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
-  filter: drop-shadow(0 14px 28px var(--hero-portrait-shadow));
+  filter: drop-shadow(0 12px 24px var(--hero-portrait-shadow));
 }
 
 /* ============================================
