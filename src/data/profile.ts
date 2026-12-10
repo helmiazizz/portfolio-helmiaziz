@@ -59,7 +59,7 @@ export const heroContent: HeroContent = {
   },
   portraitAlt: "Helmi Aziz, Full Stack Web Developer",
   stats: {
-    internshipPeriod: "4 Bln",
+    internshipPeriod: "4",
   },
 };
 
