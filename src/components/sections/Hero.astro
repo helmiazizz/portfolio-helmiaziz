@@ -6,16 +6,13 @@ import { projects } from "../../data/projects";
 import { certificates } from "../../data/certificates";
 ---
 
-<section class="relative overflow-x-clip bg-bg border-b border-border pt-12 md:pt-16 lg:pt-0 pb-0">
-  <div class="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
+<section class="hero-studio-canvas relative overflow-x-clip border-b border-border pt-12 md:pt-16 lg:pt-0 pb-0">
   <div class="relative z-10 mx-auto max-w-6xl px-6">
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 lg:items-end">
       <!-- Left Column: Editorial Intro, CTA, Stats -->
       <div class="lg:col-span-7 flex flex-col items-start pb-6 lg:py-24">
-        <p class="inline-flex items-center gap-2 text-xs font-mono text-text-secondary mb-4">
-          <span class="w-1.5 h-1.5 rounded-[1px] bg-accent shrink-0" aria-hidden="true"></span>
-          <span>{heroContent.badge}</span>
+        <p class="text-xs font-mono text-text-secondary mb-4">
+          {heroContent.badge}
         </p>
 
         <h1 class="font-display font-bold text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.06] tracking-[-0.03em] text-text-primary">
@@ -60,7 +57,7 @@ import { certificates } from "../../data/certificates";
         </div>
 
         <!-- Structured Editorial Stats Bar -->
-        <div class="grid grid-cols-3 divide-x divide-border w-full max-w-lg mt-9 rounded-xl border border-border bg-surface/85">
+        <div class="grid grid-cols-3 divide-x divide-border w-full max-w-lg mt-9 rounded-xl border border-border bg-surface">
           <div class="px-3 py-3 sm:px-5 sm:py-4">
             <p class="font-display font-bold tabular-nums text-xl sm:text-2xl text-text-primary">
               {projects.length}+
@@ -88,13 +85,8 @@ import { certificates } from "../../data/certificates";
         </div>
       </div>
 
-      <!-- Right Column: Seamless Unboxed Cutout Portrait -->
+      <!-- Right Column: Unboxed Cutout Portrait -->
       <div class="lg:col-span-5 relative flex justify-center lg:justify-end self-end pt-2 lg:pt-12 pb-0">
-        <div
-          class="hero-portrait-backdrop pointer-events-none absolute inset-x-0 bottom-0 h-[88%]"
-          aria-hidden="true"
-        ></div>
-
         <Image
           src={helmiPhoto}
           alt={heroContent.portraitAlt}
